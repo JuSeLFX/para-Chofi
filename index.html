@@ -14,7 +14,6 @@
       --card-bg: rgba(255, 253, 248, 0.96);
       --text-main: #2a241d;
       --text-muted: #6f6556;
-      --accent: #b88b2e;
       --accent-dark: #8c6618;
       --gold: #d9b14a;
       --border: rgba(184, 139, 46, 0.22);
@@ -40,31 +39,7 @@
       line-height: 1.7;
     }
 
-    /* Partículas doradas sutiles */
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -24px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 177, 74, 0.6), rgba(184, 139, 46, 0.1));
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.4; }
-      100% { transform: translateY(-112vh) translateX(28px) scale(1.2); opacity: 0; }
-    }
-
-    /* Portada limpia: solo Para Chofi de tu chiquito */
+    /* Portada limpia */
     #intro-screen {
       position: fixed;
       inset: 0;
@@ -147,10 +122,7 @@
       border-radius: 999px;
       box-shadow: 0 10px 25px rgba(20, 16, 10, 0.08);
       cursor: pointer;
-      transition: transform 0.25s ease;
     }
-
-    .music-pill:active { transform: scale(0.95); }
 
     .vinyl {
       width: 26px;
@@ -171,10 +143,7 @@
       background: #faf7f0;
     }
 
-    .vinyl.playing {
-      animation: spin 4s linear infinite;
-    }
-
+    .vinyl.playing { animation: spin 4s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .music-label {
@@ -200,7 +169,7 @@
       transform: translateY(0);
     }
 
-    /* Tarjetas con animación de aparición */
+    /* Tarjeta y Galería */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -364,8 +333,6 @@
 </head>
 <body>
 
-  <div id="particles"></div>
-
   <!-- Audio de fondo -->
   <audio id="bg-music" src="cancion.mp3" loop preload="auto"></audio>
 
@@ -382,10 +349,10 @@
     <button class="open-btn" id="open-btn">Abrir carta</button>
   </section>
 
-  <!-- Contenido -->
+  <!-- Contenido: solo tarjeta y galería -->
   <main id="main-content">
 
-    <!-- CARTA -->
+    <!-- TARJETA / CARTA -->
     <article class="card">
       <h2 class="section-title">Te escribí esto 💛</h2>
       <div class="letter-text">
@@ -405,7 +372,7 @@
       <div class="signature">Te quiero mucho, tu chiquito. 💛</div>
     </article>
 
-    <!-- GALERÍA DE RECUERDOS -->
+    <!-- GALERÍA DE FOTOS -->
     <section class="card">
       <h2 class="section-title">Nuestros recuerdos 💛</h2>
       <p class="gallery-sub">Toca cualquier foto para verla más grande.</p>
@@ -437,21 +404,6 @@
   </div>
 
   <script>
-    // Partículas doradas
-    const particlesContainer = document.getElementById('particles');
-    for (let i = 0; i < 20; i++) {
-      const p = document.createElement('span');
-      p.className = 'particle';
-      const size = Math.random() * 8 + 3;
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${Math.random() * 14 + 12}s`;
-      p.style.animationDelay = `${Math.random() * 10}s`;
-      particlesContainer.appendChild(p);
-    }
-
-    // Música y apertura
     const audio = document.getElementById('bg-music');
     const vinyl = document.getElementById('vinyl-icon');
     const musicText = document.getElementById('music-text');
@@ -482,7 +434,6 @@
       }).catch(() => {});
     });
 
-    // Lightbox
     function openLightbox(src, caption) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-caption').textContent = caption;
