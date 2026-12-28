@@ -6,7 +6,7 @@
   <title>Para Chofi 💛</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -16,6 +16,7 @@
       --text-muted: #6f6556;
       --accent-dark: #8c6618;
       --gold: #d9b14a;
+      --gold-light: rgba(217, 177, 74, 0.16);
       --border: rgba(184, 139, 46, 0.22);
       --shadow: 0 24px 60px rgba(24, 18, 10, 0.12);
     }
@@ -63,7 +64,19 @@
       100% { transform: translateY(-112vh) translateX(28px) scale(1.2); opacity: 0; }
     }
 
-    /* Portada limpia */
+    /* Barra de progreso de lectura arriba */
+    #read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #f0cf70, var(--accent-dark));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Portada limpia (INTACTA) */
     #intro-screen {
       position: fixed;
       inset: 0;
@@ -209,7 +222,6 @@
       cursor: pointer;
     }
 
-    /* Aviso discreto si el archivo MP3 no carga */
     #audio-warning {
       display: none;
       position: fixed;
@@ -233,7 +245,7 @@
       z-index: 2;
       max-width: 740px;
       margin: 0 auto;
-      padding: 86px 18px 64px;
+      padding: 86px 18px 80px;
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 1s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
@@ -244,7 +256,7 @@
       transform: translateY(0);
     }
 
-    /* Tarjeta y Galería */
+    /* Tarjetas */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -275,6 +287,13 @@
       margin-bottom: 18px;
     }
 
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Carta (INTACTA) */
     .letter-text {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.32rem;
@@ -312,7 +331,7 @@
       animation: fadeInUp 0.8s ease 1.85s forwards;
     }
 
-    /* Galería Polaroid */
+    /* Galería Polaroid (INTACTA + nuevos pies de foto) */
     .gallery-sub {
       font-size: 0.86rem;
       color: var(--text-muted);
@@ -359,6 +378,289 @@
       text-align: center;
       color: var(--text-muted);
       margin-top: 12px;
+    }
+
+    /* Botones reutilizables elegantes */
+    .btn-gold {
+      background: var(--text-main);
+      color: #f8f2e4;
+      border: 1px solid var(--gold);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover, .btn-gold:active {
+      background: var(--gold);
+      color: #14110e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(217, 177, 74, 0.25);
+    }
+
+    .btn-soft {
+      background: var(--gold-light);
+      color: var(--accent-dark);
+      border: 1px solid rgba(184, 139, 46, 0.3);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-soft:hover, .btn-soft:active {
+      background: var(--gold);
+      color: #14110e;
+    }
+
+    /* 1. Botón / Caja de notas "Cuando me extrañes" */
+    .note-display {
+      background: #fdfaf2;
+      border: 1px dashed rgba(184, 139, 46, 0.45);
+      border-radius: 18px;
+      padding: 24px 20px;
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-style: italic;
+      color: #362e23;
+      margin-bottom: 18px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .note-counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 2. Quiz "Qué tanto te acuerdas de nosotros" */
+    .quiz-box {
+      background: #fdfaf2;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+    }
+
+    .quiz-progress-text {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: #fffdf8;
+      border: 1px solid rgba(184, 139, 46, 0.28);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+
+    .quiz-opt.correct {
+      background: #e8f5e9;
+      border-color: #4caf50;
+      color: #1b5e20;
+    }
+
+    .quiz-opt.wrong {
+      background: #fdecea;
+      border-color: #e57373;
+      color: #8c2323;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--accent-dark);
+      min-height: 28px;
+    }
+
+    /* 3. Minijuego "Atrapa los corazones" */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: radial-gradient(circle at center, #fffdf8 0%, #f5eedb 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 247, 240, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 5;
+    }
+
+    .game-overlay p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .game-heart {
+      position: absolute;
+      font-size: 1.85rem;
+      cursor: pointer;
+      user-select: none;
+      border: none;
+      background: none;
+      padding: 4px;
+      animation: popIn 0.2s ease;
+      transition: transform 0.1s ease;
+    }
+
+    .game-heart:active {
+      transform: scale(1.3);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* 4. Vales canjeables */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .coupon {
+      background: #fdfaf2;
+      border: 1.5px dashed rgba(184, 139, 46, 0.45);
+      border-radius: 16px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .coupon:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(140, 102, 24, 0.12);
+    }
+
+    .coupon.used {
+      background: #f2ece0;
+      border-style: solid;
+      border-color: rgba(140, 102, 24, 0.25);
+      opacity: 0.72;
+    }
+
+    .coupon-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .coupon-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .coupon-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .coupon.used .coupon-badge {
+      background: #2a241d;
+      color: #f8f2e4;
+    }
+
+    /* Confeti dorado */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      z-index: 200;
+      pointer-events: none;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
     /* Visor de fotos en grande */
@@ -410,6 +712,7 @@
 </head>
 <body>
 
+  <div id="read-progress"></div>
   <div id="particles"></div>
 
   <!-- Audio de fondo con el nombre exacto de tu archivo en GitHub -->
@@ -433,17 +736,17 @@
   <!-- Aviso automático solo si no carga el MP3 -->
   <div id="audio-warning"></div>
 
-  <!-- Portada -->
+  <!-- Portada (INTACTA, sin texto extra) -->
   <section id="intro-screen">
     <h1 class="intro-title">Para Chofi</h1>
     <p class="intro-sub">de tu chiquito 💛</p>
     <button class="open-btn" id="open-btn" type="button">Abrir carta</button>
   </section>
 
-  <!-- Contenido: solo tarjeta y galería -->
+  <!-- Contenido -->
   <main id="main-content">
 
-    <!-- TARJETA / CARTA -->
+    <!-- TARJETA / CARTA (INTACTA) -->
     <article class="card">
       <h2 class="section-title">Chofi</h2>
       <div class="letter-text">
@@ -469,25 +772,98 @@
       </div>
     </article>
 
-    <!-- GALERÍA DE FOTOS -->
+    <!-- GALERÍA DE FOTOS (INTACTA, solo cambiados los pies de foto abajo) -->
     <section class="card">
       <h2 class="section-title">Nuestros recuerdos 💛</h2>
       <p class="gallery-sub">Toca cualquier foto para verla más grande.</p>
 
       <div class="gallery-grid">
-        <div class="polaroid" onclick="openLightbox('IMG_7777.jpeg', 'De mis fotos favoritas nuestra. 💛')">
+        <div class="polaroid" onclick="openLightbox('IMG_7777.jpeg', 'Te amo con N')">
           <img src="IMG_7777.jpeg" alt="Nosotros 1" />
-          <div class="polaroid-caption">Nosotros 💛</div>
+          <div class="polaroid-caption">Te amo con N</div>
         </div>
 
-        <div class="polaroid" onclick="openLightbox('IMG_7150.jpeg', 'Siempre tú. 💛')">
+        <div class="polaroid" onclick="openLightbox('IMG_7150.jpeg', 'Mi consentía')">
           <img src="IMG_7150.jpeg" alt="Nosotros 2" />
-          <div class="polaroid-caption">Siempre tú 💛</div>
+          <div class="polaroid-caption">Mi consentía</div>
         </div>
 
-        <div class="polaroid" onclick="openLightbox('6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', 'Un recuerdo demasiado bueno. 💛')">
+        <div class="polaroid" onclick="openLightbox('6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', 'nosotros siempre')">
           <img src="6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg" alt="Nosotros 3" />
-          <div class="polaroid-caption">Qué buen día 💛</div>
+          <div class="polaroid-caption">nosotros siempre</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. NOTITAS PARA CUANDO ME EXTRAÑES -->
+    <section class="card">
+      <h2 class="section-title">Por si me extrañas un ratico</h2>
+      <p class="section-sub">Toca el botón cada vez que quieras leer algo que te dejé aquí.</p>
+      <div class="note-display" id="note-display">
+        Toca abajo para abrir una nota 💛
+      </div>
+      <div class="note-actions">
+        <button class="btn-gold" id="next-note-btn" type="button">Sácame una nota</button>
+        <span class="note-counter" id="note-counter">0 de 10 leídas</span>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SOBRE NOSOTROS -->
+    <section class="card">
+      <h2 class="section-title">¿Qué tanto te acuerdas?</h2>
+      <p class="section-sub">A ver si te acuerdas bien de todo lo nuestro.</p>
+      <div class="quiz-box" id="quiz-box">
+        <div class="quiz-progress-text" id="quiz-step">Pregunta 1 de 4</div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div style="margin-top: 16px;">
+          <button class="btn-gold" id="quiz-next-btn" type="button" style="display:none;">Siguiente</button>
+          <button class="btn-soft" id="quiz-restart-btn" type="button" style="display:none;">Volver a jugar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MINIJUEGO: ATRAPA LOS CORAZONES -->
+    <section class="card">
+      <h2 class="section-title">Atrápame los corazones</h2>
+      <p class="section-sub">Tienes 15 segundos para agarrar todos los que puedas. Si llegas a 12 te ganas un premio.</p>
+      <div class="game-hud">
+        <span>Corazones: <strong id="game-score">0</strong></span>
+        <span>Tiempo: <strong id="game-timer">15</strong>s</span>
+      </div>
+      <div class="game-arena" id="game-arena">
+        <div class="game-overlay" id="game-overlay">
+          <p id="game-msg">¿Lista mi chofi?</p>
+          <button class="btn-gold" id="game-start-btn" type="button">Empezar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VALES CANJEABLES -->
+    <section class="card">
+      <h2 class="section-title">Vales pa cuando nos veamos</h2>
+      <p class="section-sub">Toca cualquiera para canjearlo. Me mandas capture cuando lo quieras usar.</p>
+      <div class="coupons-grid" id="coupons-grid">
+        <div class="coupon" data-id="abrazo">
+          <div class="coupon-title">Abrazo sin soltar</div>
+          <div class="coupon-desc">Válido por un abrazo larguísimo de esos que arreglan todo.</div>
+          <span class="coupon-badge">Disponible</span>
+        </div>
+        <div class="coupon" data-id="pelicula">
+          <div class="coupon-title">Noche de película</div>
+          <div class="coupon-desc">Tú eliges la peli sin que yo me queje ni una vez.</div>
+          <span class="coupon-badge">Disponible</span>
+        </div>
+        <div class="coupon" data-id="comida">
+          <div class="coupon-title">Cita a donde tú digas</div>
+          <div class="coupon-desc">Yo invito y tú decides el plan y el lugar.</div>
+          <span class="coupon-badge">Disponible</span>
+        </div>
+        <div class="coupon" data-id="masaje">
+          <div class="coupon-title">Consentida nivel máximo</div>
+          <div class="coupon-desc">Mimos, besos y hacerte caso en todo el día.</div>
+          <span class="coupon-badge">Disponible</span>
         </div>
       </div>
     </section>
@@ -513,6 +889,30 @@
       p.style.animationDuration = `${Math.random() * 14 + 12}s`;
       p.style.animationDelay = `${Math.random() * 10}s`;
       particlesContainer.appendChild(p);
+    }
+
+    // Barra de progreso de lectura
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('read-progress').style.width = `${pct}%`;
+    });
+
+    // Confeti dorado
+    function launchConfetti() {
+      const colors = ['#d9b14a', '#f2d98d', '#8c6618', '#fff3c4'];
+      for (let i = 0; i < 42; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = `${Math.random() * 100}vw`;
+        c.style.top = `-12px`;
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3400);
+      }
     }
 
     // Reproductor de audio robusto
@@ -544,9 +944,7 @@
     async function playAudio() {
       hideWarning();
       try {
-        if (audio.readyState === 0) {
-          audio.load();
-        }
+        if (audio.readyState === 0) audio.load();
         await audio.play();
         vinyl.classList.add('playing');
         musicText.textContent = 'Sonando';
@@ -564,11 +962,8 @@
     }
 
     document.getElementById('music-toggle').addEventListener('click', () => {
-      if (audio.paused) {
-        playAudio();
-      } else {
-        pauseAudio();
-      }
+      if (audio.paused) playAudio();
+      else pauseAudio();
     });
 
     document.getElementById('open-btn').addEventListener('click', () => {
@@ -585,9 +980,7 @@
     });
 
     progress.addEventListener('input', () => {
-      if (audio.duration) {
-        audio.currentTime = (progress.value / 100) * audio.duration;
-      }
+      if (audio.duration) audio.currentTime = (progress.value / 100) * audio.duration;
     });
 
     audio.addEventListener('error', () => {
@@ -606,6 +999,224 @@
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
     }
+
+    // 1. Notitas para cuando me extrañes
+    const notes = [
+      'Acuérdate q eres lo mejor q me ha pasado este año. 💛',
+      'Si el día estuvo pesado, respira hondo. Yo siempre estoy de tu lado.',
+      'Te amo con N, así de grande y sin miedo.',
+      'Gracias por llamarme tu chiquito, no sabes lo feliz q me hace.',
+      'Estoy contando los días pa volverte a abrazar duro.',
+      'Me encanta cómo me miras y cómo me haces reír aunque esté cansado.',
+      'Nunca dudes de lo q vales ni de todo lo q logras cuando te lo propones.',
+      'Contigo todo se siente en paz, de verdad.',
+      'Mándame un audio si me extrañas, q siempre me alegras el día.',
+      'Te elijo hoy y todos los días q vienen, mi consentía.'
+    ];
+    let noteIndex = 0;
+    const noteDisplay = document.getElementById('note-display');
+    const noteCounter = document.getElementById('note-counter');
+    const nextNoteBtn = document.getElementById('next-note-btn');
+
+    nextNoteBtn.addEventListener('click', () => {
+      noteDisplay.style.opacity = '0';
+      noteDisplay.style.transform = 'translateY(6px)';
+      setTimeout(() => {
+        noteDisplay.textContent = notes[noteIndex];
+        noteDisplay.style.opacity = '1';
+        noteDisplay.style.transform = 'translateY(0)';
+        noteIndex = (noteIndex + 1) % notes.length;
+        const shown = noteIndex === 0 ? notes.length : noteIndex;
+        noteCounter.textContent = `${shown} de ${notes.length} leídas`;
+        if (shown === notes.length) nextNoteBtn.textContent = 'Leer otra vez';
+        else nextNoteBtn.textContent = 'Otra nota';
+      }, 220);
+    });
+
+    // 2. Quiz sobre nosotros
+    const quizData = [
+      {
+        q: '¿Dónde fue nuestro primer beso?',
+        options: ['En el cine', 'En Cerro Verde', 'En mi casa', 'En la plaza'],
+        answer: 0,
+        ok: '¡Exacto! Mirándonos como por cinco minutos antes de q pasara. 💛',
+        no: 'Casi, pero fue en el cine mirando a los ojos.'
+      },
+      {
+        q: '¿Quién nos regañó en Cerro Verde por andar besándonos?',
+        options: ['Una señora', 'El guardia', 'Un amigo', 'Nadie'],
+        answer: 1,
+        ok: 'Jajaja sí, el guardia ese q no nos dejaba quietos.',
+        no: 'Fue el guardia, q momento tan nuestro.'
+      },
+      {
+        q: '¿Qué es lo q más me salvó los días estando en Canadá?',
+        options: ['El frío', 'Nuestras llamadas y mensajes', 'Dormir tarde', 'Salir a caminar'],
+        answer: 1,
+        ok: 'Siempre tú, sin fallar ni un día. Gracias por eso.',
+        no: 'Fueron nuestras llamadas, mensajes y TikToks contigo.'
+      },
+      {
+        q: '¿Cómo me llamas tú?',
+        options: ['Mi vida', 'Tu chiquito', 'Mi niño', 'Mi amor'],
+        answer: 1,
+        ok: 'Tu chiquito siempre. 💛',
+        no: 'Tú me llamas tu chiquito.'
+      }
+    ];
+
+    let qIdx = 0;
+    let qScore = 0;
+    const quizStep = document.getElementById('quiz-step');
+    const quizQuestion = document.getElementById('quiz-question');
+    const quizOptions = document.getElementById('quiz-options');
+    const quizFeedback = document.getElementById('quiz-feedback');
+    const quizNextBtn = document.getElementById('quiz-next-btn');
+    const quizRestartBtn = document.getElementById('quiz-restart-btn');
+
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      quizStep.textContent = `Pregunta ${qIdx + 1} de ${quizData.length}`;
+      quizQuestion.textContent = item.q;
+      quizOptions.innerHTML = '';
+      quizFeedback.textContent = '';
+      quizNextBtn.style.display = 'none';
+      quizRestartBtn.style.display = 'none';
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          const all = quizOptions.querySelectorAll('.quiz-opt');
+          all.forEach(b => b.disabled = true);
+          if (i === item.answer) {
+            btn.classList.add('correct');
+            quizFeedback.textContent = item.ok;
+            qScore++;
+          } else {
+            btn.classList.add('wrong');
+            all[item.answer].classList.add('correct');
+            quizFeedback.textContent = item.no;
+          }
+          if (qIdx < quizData.length - 1) {
+            quizNextBtn.style.display = 'inline-flex';
+          } else {
+            setTimeout(() => {
+              quizStep.textContent = 'Listo';
+              quizQuestion.textContent = `Sacaste ${qScore} de ${quizData.length}`;
+              quizOptions.innerHTML = '';
+              quizFeedback.textContent = qScore === quizData.length
+                ? 'Te sabes todo de memoria, me encantas demasiado. 💛'
+                : 'Igual te amo un montón, mi consentía.';
+              quizNextBtn.style.display = 'none';
+              quizRestartBtn.style.display = 'inline-flex';
+              if (qScore === quizData.length) launchConfetti();
+            }, 900);
+          }
+        });
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    quizNextBtn.addEventListener('click', () => {
+      qIdx++;
+      renderQuiz();
+    });
+
+    quizRestartBtn.addEventListener('click', () => {
+      qIdx = 0;
+      qScore = 0;
+      renderQuiz();
+    });
+
+    renderQuiz();
+
+    // 3. Minijuego: Atrapa los corazones
+    const arena = document.getElementById('game-arena');
+    const overlay = document.getElementById('game-overlay');
+    const gameMsg = document.getElementById('game-msg');
+    const startBtn = document.getElementById('game-start-btn');
+    const scoreEl = document.getElementById('game-score');
+    const timerEl = document.getElementById('game-timer');
+
+    let gScore = 0;
+    let gTime = 15;
+    let gInterval = null;
+    let spawnInterval = null;
+
+    function spawnHeart() {
+      const heart = document.createElement('button');
+      heart.type = 'button';
+      heart.className = 'game-heart';
+      heart.textContent = Math.random() > 0.25 ? '💛' : '🤍';
+      const maxX = Math.max(20, arena.clientWidth - 52);
+      const maxY = Math.max(20, arena.clientHeight - 52);
+      heart.style.left = `${Math.random() * maxX}px`;
+      heart.style.top = `${Math.random() * maxY}px`;
+
+      const removeTimer = setTimeout(() => heart.remove(), 1150);
+
+      heart.addEventListener('click', () => {
+        clearTimeout(removeTimer);
+        heart.remove();
+        gScore++;
+        scoreEl.textContent = gScore;
+      });
+
+      arena.appendChild(heart);
+    }
+
+    function endGame() {
+      clearInterval(gInterval);
+      clearInterval(spawnInterval);
+      arena.querySelectorAll('.game-heart').forEach(h => h.remove());
+      overlay.style.display = 'flex';
+      if (gScore >= 12) {
+        gameMsg.textContent = `¡Agarraste ${gScore}! Te ganaste mil besos cuando te vea. 💛`;
+        launchConfetti();
+      } else {
+        gameMsg.textContent = `Agarraste ${gScore}. ¡Dale otra vez q tú puedes!`;
+      }
+      startBtn.textContent = 'Jugar otra vez';
+    }
+
+    startBtn.addEventListener('click', () => {
+      gScore = 0;
+      gTime = 15;
+      scoreEl.textContent = gScore;
+      timerEl.textContent = gTime;
+      overlay.style.display = 'none';
+
+      spawnHeart();
+      spawnInterval = setInterval(spawnHeart, 650);
+      gInterval = setInterval(() => {
+        gTime--;
+        timerEl.textContent = gTime;
+        if (gTime <= 0) endGame();
+      }, 1000);
+    });
+
+    // 4. Vales canjeables (se guardan en el teléfono)
+    const savedCoupons = JSON.parse(localStorage.getItem('chofi_coupons') || '{}');
+    document.querySelectorAll('.coupon').forEach(card => {
+      const id = card.dataset.id;
+      const badge = card.querySelector('.coupon-badge');
+
+      if (savedCoupons[id]) {
+        card.classList.add('used');
+        badge.textContent = 'Canjeado 💛';
+      }
+
+      card.addEventListener('click', () => {
+        const isUsed = card.classList.toggle('used');
+        badge.textContent = isUsed ? 'Canjeado 💛' : 'Disponible';
+        savedCoupons[id] = isUsed;
+        localStorage.setItem('chofi_coupons', JSON.stringify(savedCoupons));
+        if (isUsed) launchConfetti();
+      });
+    });
   </script>
 </body>
 </html>
