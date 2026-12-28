@@ -62,26 +62,21 @@
     @media (max-width:480px){.card{padding:28px 20px;border-radius:22px}.music-progress{width:54px}}
 
     /* Juegos y sorpresas */
-    .game{text-align:center}
-    .btn{font:500 .95rem 'Inter',sans-serif;background:#fffdf8;color:var(--text-main);border:1px solid var(--gold);border-radius:999px;padding:12px 20px;cursor:pointer}
+    .game{text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    .btn{font:500 .95rem 'Inter',sans-serif;background:#fffdf8;color:var(--text-main);border:1px solid var(--gold);border-radius:999px;padding:12px 20px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
     .btn:active{background:var(--gold)}
     .stack{display:grid;gap:10px;margin-top:14px}
     .msg{font:italic 1.3rem 'Cormorant Garamond',serif;color:var(--accent-dark);min-height:2em;margin-top:14px}
-    .memo{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:380px;margin:0 auto}
-    .tile{aspect-ratio:3/4;border:1px solid var(--gold);border-radius:12px;background:#2a241d;cursor:pointer;overflow:hidden;font-size:2.4rem;position:relative}
-    .tile>*{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center}
-    .tile::after{content:"💛";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-    .tile.on{background:#fff6dc}.tile.on>*{visibility:visible}.tile.on::after{display:none}
     .road{position:relative;height:70px;border-bottom:2px dashed var(--gold);margin:8px 6px 20px;font-size:2rem}
     .road span{position:absolute;bottom:6px}
     #me{left:0;transition:left .15s}
+    #pull{touch-action:none}
     .wheel-wrap{position:relative;width:230px;height:230px;margin:26px auto 18px}
     .wheel-wrap::before{content:"▼";position:absolute;top:-24px;left:0;right:0;color:var(--accent-dark);z-index:2}
     #wheel{width:100%;height:100%;border-radius:50%;border:4px solid var(--gold);background:conic-gradient(#fff3cf 0 60deg,#e9cc7c 0 120deg,#fff3cf 0 180deg,#e9cc7c 0 240deg,#fff3cf 0 300deg,#e9cc7c 0);position:relative;transition:transform 3.6s cubic-bezier(.15,.85,.2,1)}
     #wheel span{position:absolute;left:calc(50% - 20px);top:calc(50% - 20px);width:40px;height:40px;font-size:1.8rem;line-height:40px}
     .drop{position:fixed;top:-40px;z-index:200;pointer-events:none;animation:drop linear forwards}
     @keyframes drop{to{transform:translateY(115vh) rotate(360deg)}}
-    #no{transition:transform .2s}
     @media (prefers-reduced-motion:reduce){.particle,.drop{display:none}}
   </style>
 </head>
@@ -114,31 +109,6 @@
 
   <main id="main-content">
 
-    <article class="card">
-      <h2 class="section-title">Chofi</h2>
-      <div class="letter-text">
-        <p>
-          Si hace ocho meses me hubieran dicho q íbamos a llegar hasta aquí no me lo habría creído. En ese momento yo estaba en quinto, tú estabas empezando primer año, apenas nos conocíamos y las cosas no eran nada sencillas. Al principio no imaginaba q esto iba a ir tan en serio y también me costó procesar la diferencia de etapas aunque no fuéramos tan distintos en edad. Pero menos mal q me arriesgué, menos mal q decidí quedarme y apostarle a lo nuestro pq hoy no tengo ninguna duda, tú eres la mujer q amo y la q de verdad me ha acompañado.
-        </p>
-        <p>
-          No te voy a mentir, este tiempo en Canadá me ha pegado bastante, ha sido de las etapas más duras q me ha tocado vivir. Pero sin darte cuenta me salvaste los días con nuestras llamadas en la noche, los mensajes, los TikToks y el estar ahí pendiente de mí siempre sin fallar ni un día. De verdad te lo agradezco con el alma, nunca se me va a olvidar y toda la vida te lo voy a devolver. Antes de ti hubo noches de madrugada en las q me acostaba a llorar preguntándome pq no llegaba el amor si yo no soy malo. Si hubiera sabido q tú venías en camino me habría ahorrado tantas lágrimas. Tú eres esa paz q yo le pedía a Dios en silencio, esa mujer de la q uno habla cuando sueña con algo real. No somos perfectos, tenemos errores, discutimos, a veces nos cuesta, pero contigo no hay toxicidad ni desgaste, hay calma, escucha y una madurez q me enamora todos los días.
-        </p>
-        <p>
-          Admiro muchísimo lo dedicada q eres. Me levantas incluso cuando estoy en mis peores momentos y me parte y me llena el orgullo ver cómo aunque las cosas no salgan a la primera o te duela tú lo vuelves a intentar una y otra vez. Gracias por hacerme sentir tan cuidado, por ser mi refugio y por sostenerme cuando más lo necesito.
-        </p>
-        <p>
-          Nunca voy a olvidar ese primer beso en el cine mirándonos a los ojos como por cinco minutos antes de q todo pasara. Tampoco las tardes en Cerro Verde cuando nos regañó el guardia por andar besándonos. Y la última vez en tu casa, volviendo en el carro, fue un momento súper fuerte y a la vez bastante lindo también porque era la última vez que nos íbamos a ver durante bastante tiempo.
-        </p>
-        <p>
-          Gracias por llamarme tu chiquito, por dejarme ser tuyo y por hacer q la distancia no apague lo q sentimos. Cierro este año con el corazón lleno por haberte encontrado y entro al q viene con la certeza de q no quiero un año perfecto, te quiero a ti en cada paso y en cada intento.
-        </p>
-      </div>
-      <div class="signature">
-        Feliz año nuevo mi chofi. Te amo con todo lo q soy.<br />
-        Tu chiquito💛
-      </div>
-    </article>
-
     <section class="card">
       <h2 class="section-title">Nuestros recuerdos 💛</h2>
       <p class="gallery-sub">Toca cualquier foto para verla más grande.</p>
@@ -156,21 +126,6 @@
           <div class="polaroid-caption">Nosotros siempre 💛</div>
         </div>
       </div>
-    </section>
-
-    <section class="card game">
-      <h2 class="section-title">A ver si te acuerdas 👀</h2>
-      <p class="gallery-sub">Si fallas me voy a hacer el ofendido.</p>
-      <b id="q"></b>
-      <div class="stack" id="opts"></div>
-      <p class="msg" id="qmsg"></p>
-    </section>
-
-    <section class="card game">
-      <h2 class="section-title">Busca las parejas</h2>
-      <p class="gallery-sub">Metí nuestras fotos y cositas de nosotros.</p>
-      <div class="memo" id="memo"></div>
-      <p class="msg" id="mmsg"></p>
     </section>
 
     <section class="card game">
@@ -199,19 +154,31 @@
       <p class="msg" id="omsg"></p>
     </section>
 
-    <section class="card game">
-      <h2 class="section-title">Una cosita más</h2>
-      <p class="msg" id="lock">Gana los 3 juegos y se abre 🔒 (0/3)</p>
-      <div id="final" hidden>
-        <p class="msg">Sabía q lo ibas a lograr, tú siempre lo intentas hasta q te sale. ¿Seguimos juntos en el 2027?</p>
-        <div class="stack">
-          <button class="btn" id="yes" type="button">Obvio q sí</button>
-          <button class="btn" id="no" type="button">No</button>
-        </div>
-        <p class="msg" id="fmsg"></p>
+    <article class="card">
+      <h2 class="section-title">Chofi</h2>
+      <div class="letter-text">
+        <p>
+          Si hace ocho meses me hubieran dicho q íbamos a llegar hasta aquí no me lo habría creído. En ese momento yo estaba en quinto, tú estabas empezando primer año, apenas nos conocíamos y las cosas no eran nada sencillas. Al principio no imaginaba q esto iba a ir tan en serio y también me costó procesar la diferencia de etapas aunque no fuéramos tan distintos en edad. Pero menos mal q me arriesgué, menos mal q decidí quedarme y apostarle a lo nuestro pq hoy no tengo ninguna duda, tú eres la mujer q amo y la q de verdad me ha acompañado.
+        </p>
+        <p>
+          No te voy a mentir, este tiempo en Canadá me ha pegado bastante, ha sido de las etapas más duras q me ha tocado vivir. Pero sin darte cuenta me salvaste los días con nuestras llamadas en la noche, los mensajes, los TikToks y el estar ahí pendiente de mí siempre sin fallar ni un día. De verdad te lo agradezco con el alma, nunca se me va a olvidar y toda la vida te lo voy a devolver. Antes de ti hubo noches de madrugada en las q me acostaba a llorar preguntándome pq no llegaba el amor si yo no soy malo. Si hubiera sabido q tú venías en camino me habría ahorrado tantas lágrimas. Tú eres esa paz q yo le pedía a Dios en silencio, esa mujer de la q uno habla cuando sueña con algo real. No somos perfectos, tenemos errores, discutimos, a veces nos cuesta, pero contigo no hay toxicidad ni desgaste, hay calma, escucha y una madurez q me enamora todos los días.
+        </p>
+        <p>
+          Admiro muchísimo lo dedicada q eres. Me levantas incluso cuando estoy en mis peores momentos y me parte y me llena el orgullo ver cómo aunque las cosas no salgan a la primera o te duela tú lo vuelves a intentar una y otra vez. Gracias por hacerme sentir tan cuidado, por ser mi refugio y por sostenerme cuando más lo necesito.
+        </p>
+        <p>
+          Nunca voy a olvidar ese primer beso en el cine mirándonos a los ojos como por cinco minutos antes de q todo pasara. Tampoco las tardes en Cerro Verde cuando nos regañó el guardia por andar besándonos. Y la última vez en tu casa, volviendo en el carro, fue un momento súper fuerte y a la vez bastante lindo también porque era la última vez que nos íbamos a ver durante bastante tiempo.
+        </p>
+        <p>
+          Gracias por llamarme tu chiquito, por dejarme ser tuyo y por hacer q la distancia no apague lo q sentimos. Cierro este año con el corazón lleno por haberte encontrado y entro al q viene con la certeza de q no quiero un año perfecto, te quiero a ti en cada paso y en cada intento.
+        </p>
       </div>
-      <p class="gallery-sub" id="count" style="margin:18px 0 0"></p>
-    </section>
+      <div class="signature">
+        Feliz año nuevo mi chofi. Te amo con todo lo q soy.<br />
+        Tu chiquito💛
+      </div>
+    </article>
+
   </main>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -285,7 +252,6 @@
     function closeLightbox() { $('lightbox').classList.remove('open'); }
 
     // Extras
-    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
     function rain(n) {
       for (let i = 0; i < n; i++) {
         const s = document.createElement('span');
@@ -299,77 +265,21 @@
         setTimeout(() => s.remove(), 6000);
       }
     }
-    const won = new Set();
-    function win(game) {
-      won.add(game);
-      rain(30);
-      $('lock').textContent = `Gana los 3 juegos y se abre 🔒 (${won.size}/3)`;
-      if (won.size === 3) { $('lock').hidden = true; $('final').hidden = false; }
-    }
-
-    // Preguntas: [pregunta, opciones, posición de la correcta empezando en 0]
-    const quiz = [
-      ['¿Dónde fue nuestro primer beso?', ['En Cerro Verde', 'En el cine', 'En tu casa'], 1],
-      ['¿Cuánto nos quedamos viéndonos antes?', ['Como 5 minutos', '10 segundos', 'Ni nos vimos'], 0],
-      ['¿Quién nos regañó en Cerro Verde?', ['Un señor random', 'Tu mamá', 'El guardia'], 2],
-      ['¿Cómo me dices tú?', ['Mi gordo', 'Mi chiquito', 'Mi viejo'], 1]
-    ];
-    let n = 0;
-    function ask() {
-      const [q, options, ok] = quiz[n];
-      $('q').textContent = q;
-      $('opts').innerHTML = '';
-      options.forEach((text, i) => {
-        const b = document.createElement('button');
-        b.className = 'btn';
-        b.textContent = text;
-        b.onclick = () => {
-          if (i !== ok) { $('qmsg').textContent = 'Nooo chofi, piénsalo otra vez 🥲'; return; }
-          $('qmsg').textContent = 'Esooo, sí te acuerdas 💛';
-          if (++n < quiz.length) ask();
-          else {
-            $('q').textContent = 'Todas bien. Ya no me puedo ofender.';
-            $('opts').innerHTML = '';
-            win('quiz');
-          }
-        };
-        $('opts').appendChild(b);
-      });
-    }
-    ask();
-
-    // Parejas
-    const faces = ['IMG_7777.jpeg', 'IMG_7150.jpeg', '6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', '🎬', '🚗', '📱'];
-    let first = null, busy = false, pairs = 0;
-    shuffle([...faces, ...faces]).forEach(face => {
-      const t = document.createElement('button');
-      t.className = 'tile';
-      t.setAttribute('aria-label', 'Carta');
-      t.innerHTML = face.includes('.') ? `<img src="${face}" alt="">` : `<span>${face}</span>`;
-      t.onclick = () => {
-        if (busy || t.classList.contains('on')) return;
-        t.classList.add('on');
-        if (!first) { first = { t, face }; return; }
-        if (first.face === face) {
-          first = null;
-          if (++pairs === faces.length) { $('mmsg').textContent = 'Las encontraste todas, mi consentía.'; win('memo'); }
-        } else {
-          busy = true;
-          setTimeout(() => { t.classList.remove('on'); first.t.classList.remove('on'); first = null; busy = false; }, 800);
-        }
-      };
-      $('memo').appendChild(t);
-    });
 
     // Distancia
-    let d = 0;
+    let d = 0, reached = false;
     const move = () => $('me').style.left = d * 0.65 + '%';
-    $('pull').onclick = () => {
+    $('pull').addEventListener('pointerdown', e => {
+      e.preventDefault();
       if (d >= 100) return;
       d = Math.min(100, d + 7);
       move();
-      if (d >= 100) { $('dmsg').textContent = 'Cuando te vuelva a ver no te voy a soltar.'; win('dist'); }
-    };
+      if (d >= 100 && !reached) {
+        reached = true;
+        $('dmsg').textContent = 'Cuando te vuelva a ver no te voy a soltar.';
+        rain(30);
+      }
+    });
     setInterval(() => { if (d > 0 && d < 100) { d = Math.max(0, d - 2); move(); } }, 200);
 
     // Ruleta: cambia aquí los premios
@@ -401,28 +311,6 @@
     };
 
     document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => $('omsg').textContent = b.dataset.m);
-
-    // Final: el "No" se escapa
-    const escape = e => {
-      e.preventDefault();
-      $('no').style.transform = `translate(${Math.random() * 160 - 80}px, ${Math.random() * 90 - 20}px)`;
-    };
-    ['pointerenter', 'pointerdown', 'click'].forEach(ev => $('no').addEventListener(ev, escape));
-    $('yes').onclick = () => {
-      $('no').hidden = true;
-      $('fmsg').textContent = 'Te amo, chofi. En cada paso y en cada intento 💛';
-      rain(90);
-    };
-
-    // Cuenta para el año nuevo
-    function tick() {
-      const s = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
-      $('count').textContent = s > 0
-        ? `Para el año nuevo faltan ${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`
-        : 'Ya es 2027. Feliz año nuevo, mi chofi 💛';
-    }
-    tick();
-    setInterval(tick, 1000);
   </script>
 </body>
-</html
+</html>
