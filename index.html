@@ -412,10 +412,10 @@
 
   <div id="particles"></div>
 
-  <!-- Audio de fondo optimizado para Safari/iOS y GitHub Pages -->
+  <!-- Audio de fondo con el nombre exacto del archivo en GitHub -->
   <audio id="bg-music" loop preload="metadata" playsinline>
-    <source src="./cancion.mp3" type="audio/mpeg" />
-    <source src="cancion.mp3" type="audio/mpeg" />
+    <source src="./Te%20Amo%20y%20M%C3%A1s%20The%20Book%20of%20Life%20(Original%20Motion%20Picture%20Soundtrack)%20(mp3cut.net).mp3" type="audio/mpeg" />
+    <source src="Te Amo y Más The Book of Life (Original Motion Picture Soundtrack) (mp3cut.net).mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Reproductor flotante -->
@@ -553,7 +553,7 @@
       } catch (err) {
         vinyl.classList.remove('playing');
         musicText.textContent = 'Tocar';
-        showWarning('No pudo sonar el audio. Verifica que en GitHub exista el archivo exacto "cancion.mp3" en minúsculas y junto a index.html, y revisa que el iPhone no esté en silencio.');
+        showWarning('No pudo sonar el audio. Revisa que el iPhone no esté en silencio o toca el botón de música.');
       }
     }
 
@@ -572,7 +572,6 @@
     });
 
     document.getElementById('open-btn').addEventListener('click', () => {
-      // Disparar audio primero en el mismo toque del usuario (clave en iOS/Safari)
       playAudio();
       document.getElementById('intro-screen').classList.add('hidden');
       document.getElementById('main-content').classList.add('visible');
@@ -594,7 +593,7 @@
     audio.addEventListener('error', () => {
       vinyl.classList.remove('playing');
       musicText.textContent = 'Sin audio';
-      showWarning('GitHub no encontró "./cancion.mp3". Revisa el nombre exacto del archivo en tu repositorio (mayúsculas, espacios o extensión).');
+      showWarning('No se pudo cargar el MP3 en GitHub Pages. Si sigue igual, renombra el archivo en el repo a cancion.mp3.');
     });
 
     // Lightbox de fotos
