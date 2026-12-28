@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti, mi chofi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #fffdf9;
+      --pink-soft: #f9d8e2;
+      --pink-accent: #e07a9b;
+      --pink-deep: #b84a6f;
+      --yellow-soft: #fff2c2;
+      --yellow-accent: #e6be4a;
+      --text-main: #3d2c32;
+      --text-muted: #755b64;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --shadow: 0 12px 35px rgba(224, 122, 155, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #fffdf9 0%, #fff2f6 45%, #fff9e6 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 100px;
+    }
+
+    /* Pétalos flotantes */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      opacity: 0.75;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(115vh) rotate(360deg) translateX(40px); opacity: 0; }
+    }
+
+    /* PANTALLA 1: REGALO */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(155deg, #fffafc 0%, #fce4ec 50%, #fff7d6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .floral-badge {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      letter-spacing: 8px;
+    }
+
+    #intro-screen h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+
+    #intro-screen p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .gift-btn {
+      background: linear-gradient(135deg, var(--pink-accent), #f29cb7);
+      border: 3px solid #fff;
+      color: #fff;
+      padding: 18px 34px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(224, 122, 155, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulse 2s infinite;
+    }
+
+    .gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 18px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-flowers {
+      font-size: 1.9rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      color: var(--pink-deep);
+      line-height: 1.1;
+    }
+
+    .hero .subtitle {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--yellow-soft);
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 190, 74, 0.45);
+    }
+
+    /* Tarjetas generales */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(249, 216, 226, 0.9);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--pink-deep);
+      text-align: center;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* BLOQUE 1: CARTA */
+    .letter-text p {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .letter-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--pink-deep);
+      text-align: right;
+    }
+
+    /* BLOQUE 2: TARJETAS / RAZONES */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .reason-card {
+      background: linear-gradient(135deg, #fff 0%, #fff7fa 100%);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 18px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .reason-card:active {
+      transform: scale(0.98);
+    }
+
+    .reason-card.active {
+      background: linear-gradient(135deg, #fff8d9 0%, #ffeef4 100%);
+      border-color: var(--yellow-accent);
+    }
+
+    .reason-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--pink-deep);
+    }
+
+    .reason-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, margin-top 0.35s ease;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .reason-card.active .reason-body {
+      max-height: 160px;
+      margin-top: 10px;
+    }
+
+    /* BLOQUE 3: GALERÍA DE FOTOS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: #fff;
+      padding: 8px 8px 14px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f7e6ec;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .photo-card:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .photo-card.full-width {
+      grid-column: span 2;
+      transform: rotate(0deg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-card.full-width img {
+      height: 290px;
+    }
+
+    .photo-caption {
+      margin-top: 9px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* REPRODUCTOR FLOTANTE */
+    .player {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(184, 74, 111, 0.2);
+      z-index: 50;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .player-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-soft), var(--yellow-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .player-text {
+      overflow: hidden;
+    }
+
+    .player-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .player-btn {
+      background: var(--pink-accent);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pétalos / Flores cayendo -->
+  <div class="petals-layer" id="petals"></div>
+
+  <!-- Pantalla de inicio / Regalo -->
+  <div id="intro-screen">
+    <div class="floral-badge">🤍 🌹 🌼</div>
+    <h1>Para ti, mi chofi</h1>
+    <p>Te hice un detallito con todo mi corazón</p>
+    <button class="gift-btn" onclick="openGift()">Abrir mi regalo 💌</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="container">
+    <header class="hero">
+      <div class="hero-flowers">🤍 🌷 🌼 🌹</div>
+      <h1>Para ti, mi chofi</h1>
+      <div class="subtitle">Feliz Año Nuevo • De tu chiquito</div>
+    </header>
+
+    <!-- BLOQUE 1: LA CARTA -->
+    <section class="card">
+      <h2 class="section-title">🌹 Mi carta para ti</h2>
+      <div class="letter-text">
+        <p>Si hace ocho meses me hubieran dicho q íbamos a llegar hasta aquí no me lo habría creído. En ese momento yo estaba en quinto, tú estabas empezando primer año, apenas nos conocíamos y las cosas no eran nada sencillas. Al principio no imaginaba q esto iba a ir tan en serio y también me costó procesar la diferencia de etapas aunque no fuéramos tan distintos en edad. Pero menos mal q me arriesgué, menos mal q decidí quedarme y apostarle a lo nuestro pq hoy no tengo ninguna duda, tú eres la mujer q amo y la q de verdad me ha acompañado.</p>
+        <p>No te voy a mentir, este tiempo en Canadá me ha pegado bastante, ha sido de las etapas más duras q me ha tocado vivir. Pero sin darte cuenta me salvaste los días con nuestras llamadas en la noche, los mensajes, los TikToks y el estar ahí pendiente de mí siempre sin fallar ni un día. De verdad te lo agradezco con el alma, nunca se me va a olvidar y toda la vida te lo voy a devolver. Antes de ti hubo noches de madrugada en las q me acostaba a llorar preguntándome pq no llegaba el amor si yo no soy malo. Si hubiera sabido q tú venías en camino me habría ahorrado tantas lágrimas. Tú eres esa paz q yo le pedía a Dios en silencio, esa mujer de la q uno habla cuando sueña con algo real. No somos perfectos, tenemos errores, discutimos, a veces nos cuesta, pero contigo no hay toxicidad ni desgaste, hay calma, escucha y una madurez q me enamora todos los días.</p>
+        <p>Admiro muchísimo lo dedicada q eres. Me levantas incluso cuando estoy en mis peores momentos y me parte y me llena el orgullo ver cómo aunque las cosas no salgan a la primera o te duela tú lo vuelves a intentar una y otra vez. Gracias por hacerme sentir tan cuidado, por ser mi refugio y por sostenerme cuando más lo necesito.</p>
+        <p>Nunca voy a olvidar ese primer beso en el cine mirándonos a los ojos como por cinco minutos antes de q todo pasara. Tampoco las tardes en Cerro Verde cuando nos regañó el guardia por andar besándonos. Y la última vez en tu casa, volviendo en el carro, fue un momento súper fuerte y a la vez bastante lindo también porque era la última vez que nos íbamos a ver durante bastante tiempo.</p>
+        <p>Gracias por llamarme tu chiquito, por dejarme ser tuyo y por hacer q la distancia no apague lo q sentimos. Cierro este año con el corazón lleno por haberte encontrado y entro al q viene con la certeza de q no quiero un año perfecto, te quiero a ti en cada paso y en cada intento.</p>
+        <p>Feliz año nuevo mi chofi. Te amo con todo lo q soy.</p>
+      </div>
+      <div class="letter-sign">Tu chiquito 🤍</div>
+    </section>
+
+    <!-- BLOQUE 2: TARJETAS INTERACTIVAS -->
+    <section class="card">
+      <h2 class="section-title">🌼 Cosas que amo de ti</h2>
+      <div class="reasons-grid">
+        <div class="reason-card" onclick="toggleReason(this)">
+          <div class="reason-header">
+            <span>🤍 Tu paz y tu madurez</span>
+            <span>+</span>
+          </div>
+          <div class="reason-body">
+            Eres esa tranquilidad que le pedía a Dios en silencio. Contigo no hay desgaste ni toxicidad, solo calma y escucha real.
+          </div>
+        </div>
+        <div class="reason-card" onclick="toggleReason(this)">
+          <div class="reason-header">
+            <span>🌹 Lo dedicada y fuerte que eres</span>
+            <span>+</span>
+          </div>
+          <div class="reason-body">
+            Me llena de orgullo ver cómo, aunque las cosas cuesten o duelan, tú lo vuelves a intentar una y otra vez sin rendirte.
+          </div>
+        </div>
+        <div class="reason-card" onclick="toggleReason(this)">
+          <div class="reason-header">
+            <span>🌼 Cómo estuviste siempre para mí</span>
+            <span>+</span>
+          </div>
+          <div class="reason-body">
+            Con tus llamadas en la noche, tus mensajes y tus TikToks sin fallar ni un solo día, hiciste mucho más llevadero este tiempo lejos.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: GALERÍA DE FOTOS -->
+    <section class="card">
+      <h2 class="section-title">🤍 Nosotros</h2>
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <img src="foto1.jpg" alt="Nosotros 1" />
+          <div class="photo-caption">Mi lugar favorito</div>
+        </div>
+        <div class="photo-card">
+          <img src="foto2.jpg" alt="Nosotros 2" />
+          <div class="photo-caption">Siempre tú</div>
+        </div>
+        <div class="photo-card">
+          <img src="foto3.jpg" alt="Nosotros 3" />
+          <div class="photo-caption">Nuestras locuras</div>
+        </div>
+        <div class="photo-card">
+          <img src="foto4.jpg" alt="Nosotros 4" />
+          <div class="photo-caption">Paz contigo</div>
+        </div>
+        <div class="photo-card full-width">
+          <img src="foto5.jpg" alt="Nosotros 5" />
+          <div class="photo-caption">Por muchos años más juntos 🌹</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hecho con amor por tu chiquito • 2026 → 2027
+    </footer>
+  </main>
+
+  <!-- Reproductor flotante (solo hasta 1:00) -->
+  <div class="player">
+    <div class="player-info">
+      <div class="player-icon">🎵</div>
+      <div class="player-text">
+        <div class="player-title">Nuestra canción</div>
+        <div class="player-time" id="time-display">0:00 / 1:00</div>
+      </div>
+    </div>
+    <button class="player-btn" id="play-btn" onclick="toggleAudio()">▶</button>
+    <audio id="bg-music" src="cancion.mp3" preload="metadata"></audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-music');
+    const playBtn = document.getElementById('play-btn');
+    const timeDisplay = document.getElementById('time-display');
+    const MAX_SECONDS = 60; // Límite exacto: 1:00
+
+    function formatTime(sec) {
+      const s = Math.floor(sec);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.currentTime >= MAX_SECONDS) {
+        audio.pause();
+        audio.currentTime = 0;
+        playBtn.textContent = '▶';
+      }
+      timeDisplay.textContent = `${formatTime(Math.min(audio.currentTime, MAX_SECONDS))} / 1:00`;
+    });
+
+    function toggleAudio() {
+      if (audio.paused) {
+        if (audio.currentTime >= MAX_SECONDS) audio.currentTime = 0;
+        audio.play().catch(() => {});
+        playBtn.textContent = '⏸';
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
+      }
+    }
+
+    function openGift() {
+      document.getElementById('intro-screen').classList.add('hidden');
+      audio.currentTime = 0;
+      audio.play().then(() => {
+        playBtn.textContent = '⏸';
+      }).catch(() => {});
+      createPetals(28);
+    }
+
+    function toggleReason(el) {
+      el.classList.toggle('active');
+      const sign = el.querySelector('.reason-header span:last-child');
+      sign.textContent = el.classList.contains('active') ? '−' : '+';
+    }
+
+    function createPetals(count) {
+      const layer = document.getElementById('petals');
+      const symbols = ['🌸', '🤍', '🌼', '🌹', '✨'];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'petal';
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (14 + Math.random() * 14) + 'px';
+        span.style.animationDuration = (6 + Math.random() * 7) + 's';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        layer.appendChild(span);
+      }
+    }
+
+    // Pétalos suaves desde el inicio
+    createPetals(14);
+  </script>
+</body>
+</html>
