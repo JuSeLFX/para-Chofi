@@ -35,7 +35,7 @@
     main.visible{opacity:1;transform:translateY(0)}
     .card{background:var(--card-bg);border:1px solid var(--border);border-radius:26px;padding:36px 28px;box-shadow:var(--shadow);margin-bottom:28px;position:relative;overflow:hidden}
     .card::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,177,74,.7),transparent)}
-    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,5vw,2.25rem);font-weight:500;line-height:1.25;color:var(--text-main);margin-bottom:18px}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,5vw,2.25rem);font-weight:500;line-height:1.25;color:var(--text-main);margin-bottom:10px}
     .letter-text{font-family:'Cormorant Garamond',serif;font-size:1.32rem;line-height:1.85;color:#362e23}
     .letter-text p{margin-bottom:18px;opacity:0;transform:translateY(14px)}
     main.visible .letter-text p{animation:fadeInUp .8s ease forwards}
@@ -46,20 +46,36 @@
     main.visible .letter-text p:nth-child(5){animation-delay:1.55s}
     .signature{font-family:'Playfair Display',serif;font-style:italic;font-size:1.38rem;color:var(--accent-dark);text-align:right;margin-top:22px;opacity:0}
     main.visible .signature{animation:fadeInUp .8s ease 1.85s forwards}
-    .gallery-sub{font-size:.86rem;color:var(--text-muted);margin-bottom:20px}
-    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-    .polaroid{background:#fffdf8;padding:12px 12px 32px;border-radius:6px;box-shadow:0 14px 32px rgba(42,36,29,.14);border:1px solid rgba(184,139,46,.14);cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
-    .polaroid:nth-child(odd){transform:rotate(-1.6deg)}
-    .polaroid:nth-child(even){transform:rotate(1.6deg)}
-    .polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 22px 42px rgba(42,36,29,.22)}
-    .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block;background:#efe6d2}
-    .polaroid-caption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;text-align:center;color:var(--text-muted);margin-top:12px}
-    .lightbox{position:fixed;inset:0;z-index:150;background:rgba(16,13,9,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;backdrop-filter:blur(10px)}
+    .gallery-sub{font-size:.86rem;color:var(--text-muted);margin-bottom:16px}
+    .film-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;padding:10px 14px;border-radius:14px;background:rgba(217,177,74,.09);border:1px dashed rgba(184,139,46,.35)}
+    .film-stamp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;color:var(--accent-dark);letter-spacing:.04em}
+    .film-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .film-tab{background:#fffdf8;border:1px solid var(--border);color:var(--text-muted);font-size:.74rem;padding:5px 12px;border-radius:999px;cursor:pointer;transition:all .25s ease}
+    .film-tab.active{background:var(--gold);color:#1d1711;border-color:var(--gold);font-weight:500}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+    .polaroid{background:#fffdf8;padding:12px 12px 34px;border-radius:6px;box-shadow:0 14px 32px rgba(42,36,29,.14);border:1px solid rgba(184,139,46,.16);cursor:pointer;position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+    .polaroid::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:56px;height:14px;background:rgba(229,203,134,.55);border-radius:2px;box-shadow:0 2px 5px rgba(42,36,29,.08)}
+    .polaroid:nth-child(3n+1){transform:rotate(-1.8deg)}
+    .polaroid:nth-child(3n+2){transform:rotate(1.4deg)}
+    .polaroid:nth-child(3n){transform:rotate(-.8deg)}
+    .polaroid:hover{transform:rotate(0) translateY(-7px) scale(1.025);box-shadow:0 24px 44px rgba(42,36,29,.22);z-index:2}
+    .polaroid-frame{position:relative;overflow:hidden;border-radius:3px;background:#efe6d2}
+    .polaroid-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px rgba(58,39,14,.22);background:radial-gradient(circle at center,transparent 62%,rgba(140,102,24,.12) 100%)}
+    .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.14) contrast(1.04) saturate(.94);transition:filter .45s ease}
+    .polaroid:hover img{filter:sepia(.04) contrast(1.06) saturate(1.03)}
+    .polaroid-meta{display:flex;justify-content:space-between;align-items:center;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#9b8b72;margin-top:8px;padding:0 2px}
+    .polaroid-caption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.18rem;text-align:center;color:var(--text-main);margin-top:6px}
+    .polaroid.hidden-filter{display:none}
+    .lightbox{position:fixed;inset:0;z-index:150;background:rgba(16,13,9,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;backdrop-filter:blur(10px)}
     .lightbox.open{display:flex;animation:fadeInUp .3s ease}
-    .lightbox img{max-width:92%;max-height:76vh;border-radius:10px;box-shadow:0 28px 65px rgba(0,0,0,.55);border:1px solid rgba(217,177,74,.3)}
-    .lightbox p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#f8f2e4;font-size:1.28rem;margin-top:16px;text-align:center}
+    .lightbox img{max-width:92%;max-height:72vh;border-radius:10px;box-shadow:0 28px 65px rgba(0,0,0,.55);border:1px solid rgba(217,177,74,.32)}
+    .lightbox p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#f8f2e4;font-size:1.32rem;margin-top:14px;text-align:center}
+    .lightbox-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
+    .lightbox-btn{background:rgba(255,253,248,.12);color:#f8f2e4;border:1px solid rgba(217,177,74,.55);border-radius:999px;padding:8px 18px;font-size:.82rem;cursor:pointer}
+    .lightbox-btn:active{background:var(--gold);color:#14110e}
+    .lightbox-count{font-size:.78rem;color:rgba(248,242,228,.75);letter-spacing:.12em}
     @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-    @media (max-width:480px){.card{padding:28px 20px;border-radius:22px}.music-progress{width:54px}}
+    @media (max-width:480px){.card{padding:28px 20px;border-radius:22px}.music-progress{width:54px}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 
     /* Juegos y sorpresas */
     .game{text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -111,19 +127,62 @@
 
     <section class="card">
       <h2 class="section-title">Nuestros recuerdos 💛</h2>
-      <p class="gallery-sub">Toca cualquier foto para verla más grande.</p>
-      <div class="gallery-grid">
-        <div class="polaroid" onclick="openLightbox('IMG_7777.jpeg', 'Te amo con N 💛')">
-          <img src="IMG_7777.jpeg" alt="Nosotros 1" />
-          <div class="polaroid-caption">Te amo con N 💛</div>
+      <p class="gallery-sub">Toca cualquier foto para abrir el álbum y pasar recuerdos como un carrete.</p>
+
+      <div class="film-header">
+        <span class="film-stamp">ROLLO 35MM · CARACAS → 2026</span>
+        <div class="film-tabs" role="tablist" aria-label="Filtrar recuerdos">
+          <button class="film-tab active" type="button" data-filter="all">Todos (9)</button>
+          <button class="film-tab" type="button" data-filter="fav">Favoritos</button>
+          <button class="film-tab" type="button" data-filter="roll">Carrete nuevo</button>
         </div>
-        <div class="polaroid" onclick="openLightbox('IMG_7150.jpeg', 'Mi consentía 💛')">
-          <img src="IMG_7150.jpeg" alt="Nosotros 2" />
-          <div class="polaroid-caption">Mi consentía 💛</div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="polaroid" data-cat="fav" onclick="openLightboxByIndex(0)">
+          <div class="polaroid-frame"><img src="IMG_7777.jpeg" alt="Nosotros 1" /></div>
+          <div class="polaroid-meta"><span>01 · FILM</span><span>CCS</span></div>
+          <div class="polaroid-caption">Te ano 💛</div>
         </div>
-        <div class="polaroid" onclick="openLightbox('6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', 'Nosotros siempre 💛')">
-          <img src="6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg" alt="Nosotros 3" />
+        <div class="polaroid" data-cat="fav" onclick="openLightboxByIndex(1)">
+          <div class="polaroid-frame"><img src="IMG_7150.jpeg" alt="Nosotros 2" /></div>
+          <div class="polaroid-meta"><span>02 · FILM</span><span>CCS</span></div>
+          <div class="polaroid-caption">Mi consentida 💛</div>
+        </div>
+        <div class="polaroid" data-cat="fav" onclick="openLightboxByIndex(2)">
+          <div class="polaroid-frame"><img src="6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg" alt="Nosotros 3" /></div>
+          <div class="polaroid-meta"><span>03 · FILM</span><span>ALWAYS</span></div>
           <div class="polaroid-caption">Nosotros siempre 💛</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(3)">
+          <div class="polaroid-frame"><img src="IMG_6942.jpeg" alt="Recuerdo 4" /></div>
+          <div class="polaroid-meta"><span>04 · ROLL</span><span>2026</span></div>
+          <div class="polaroid-caption">Días q se quedan 🎞️</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(4)">
+          <div class="polaroid-frame"><img src="IMG_7168.jpeg" alt="Recuerdo 5" /></div>
+          <div class="polaroid-meta"><span>05 · ROLL</span><span>2026</span></div>
+          <div class="polaroid-caption">De esos tardes ☀️</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(5)">
+          <div class="polaroid-frame"><img src="IMG_0545.jpeg" alt="Recuerdo 6" /></div>
+          <div class="polaroid-meta"><span>06 · ROLL</span><span>2026</span></div>
+          <div class="polaroid-caption">Sin prisa, contigo 💛</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(6)">
+          <div class="polaroid-frame"><img src="fd60f02a-15a9-4b2c-a21c-2874f94321bd.jpeg" alt="Recuerdo 7" /></div>
+          <div class="polaroid-meta"><span>07 · ROLL</span><span>KISS</span></div>
+          <div class="polaroid-caption">Tu sonrisa me salva 💋</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(7)">
+          <div class="polaroid-frame"><img src="216c0e8f-ccce-4bbd-b023-62debd46b14c.jpeg" alt="Recuerdo 8" /></div>
+          <div class="polaroid-meta"><span>08 · ROLL</span><span>US</span></div>
+          <div class="polaroid-caption">Pegaditos como siempre ✨</div>
+        </div>
+        <div class="polaroid" data-cat="roll" onclick="openLightboxByIndex(8)">
+          <div class="polaroid-frame"><img src="IMG_6572.jpeg" alt="Recuerdo 9" /></div>
+          <div class="polaroid-meta"><span>09 · ROLL</span><span>2026</span></div>
+          <div class="polaroid-caption">Un pedacito de casa 🏡</div>
         </div>
       </div>
     </section>
@@ -181,9 +240,14 @@
 
   </main>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <img id="lightbox-img" src="" alt="Foto ampliada" />
     <p id="lightbox-caption"></p>
+    <div class="lightbox-controls" onclick="event.stopPropagation()">
+      <button class="lightbox-btn" type="button" onclick="stepLightbox(-1)">← Anterior</button>
+      <span class="lightbox-count" id="lightbox-count">1 / 9</span>
+      <button class="lightbox-btn" type="button" onclick="stepLightbox(1)">Siguiente →</button>
+    </div>
   </div>
 
   <script>
@@ -243,13 +307,50 @@
       showWarning('No se pudo cargar "Te amo y mas.mp3" en GitHub Pages. Espera 1 minuto después de guardar y recarga la página.');
     });
 
-    // Fotos
-    function openLightbox(src, caption) {
-      $('lightbox-img').src = src;
-      $('lightbox-caption').textContent = caption;
+    // Galería nostálgica + Lightbox con navegación
+    const photos = [
+      { src: 'IMG_7777.jpeg', caption: 'Te ano 💛' },
+      { src: 'IMG_7150.jpeg', caption: 'Mi consentida 💛' },
+      { src: '6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', caption: 'Nosotros siempre 💛' },
+      { src: 'IMG_6942.jpeg', caption: 'Días q se quedan 🎞️' },
+      { src: 'IMG_7168.jpeg', caption: 'De esas tardes ☀️' },
+      { src: 'IMG_0545.jpeg', caption: 'Sin prisa, contigo 💛' },
+      { src: 'fd60f02a-15a9-4b2c-a21c-2874f94321bd.jpeg', caption: 'Tu sonrisa me salva 💋' },
+      { src: '216c0e8f-ccce-4bbd-b023-62debd46b14c.jpeg', caption: 'Pegaditos como siempre ✨' },
+      { src: 'IMG_6572.jpeg', caption: 'Un pedacito de casa 🏡' }
+    ];
+    let currentPhotoIdx = 0;
+
+    function renderLightbox() {
+      const item = photos[currentPhotoIdx];
+      $('lightbox-img').src = item.src;
+      $('lightbox-caption').textContent = item.caption;
+      $('lightbox-count').textContent = `${currentPhotoIdx + 1} / ${photos.length}`;
+    }
+    function openLightboxByIndex(idx) {
+      currentPhotoIdx = idx;
+      renderLightbox();
       $('lightbox').classList.add('open');
     }
-    function closeLightbox() { $('lightbox').classList.remove('open'); }
+    function stepLightbox(delta) {
+      currentPhotoIdx = (currentPhotoIdx + delta + photos.length) % photos.length;
+      renderLightbox();
+    }
+    function closeLightbox(e) {
+      if (!e || e.target === $('lightbox')) $('lightbox').classList.remove('open');
+    }
+
+    document.querySelectorAll('.film-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.film-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('#gallery-grid .polaroid').forEach(card => {
+          const match = filter === 'all' || card.dataset.cat === filter;
+          card.classList.toggle('hidden-filter', !match);
+        });
+      });
+    });
 
     // Extras
     function rain(n) {
