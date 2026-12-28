@@ -6,722 +6,93 @@
   <title>Para Chofi 💛</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-paper: #faf7f0;
-      --card-bg: rgba(255, 253, 248, 0.96);
-      --text-main: #2a241d;
-      --text-muted: #6f6556;
-      --accent-dark: #8c6618;
-      --gold: #d9b14a;
-      --gold-light: rgba(217, 177, 74, 0.16);
-      --border: rgba(184, 139, 46, 0.22);
-      --shadow: 0 24px 60px rgba(24, 18, 10, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(217, 177, 74, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 85%, rgba(235, 205, 128, 0.2), transparent 45%),
-        var(--bg-paper);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.7;
-    }
-
-    /* Partículas doradas sutiles */
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -24px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 177, 74, 0.55), rgba(184, 139, 46, 0.08));
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.4; }
-      100% { transform: translateY(-112vh) translateX(28px) scale(1.2); opacity: 0; }
-    }
-
-    /* Barra de progreso de lectura arriba */
-    #read-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), #f0cf70, var(--accent-dark));
-      z-index: 100;
-      transition: width 0.1s linear;
-    }
-
-    /* Portada limpia (INTACTA) */
-    #intro-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: radial-gradient(circle at center, #261f16 0%, #110e0a 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      color: #f8f2e4;
-      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
-    }
-
-    #intro-screen.hidden {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .intro-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 9vw, 4.4rem);
-      font-weight: 500;
-      font-style: italic;
-      line-height: 1.1;
-      margin-bottom: 10px;
-      opacity: 0;
-      animation: fadeInUp 0.9s ease 0.2s forwards;
-    }
-
-    .intro-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      color: rgba(248, 242, 228, 0.85);
-      margin-bottom: 42px;
-      opacity: 0;
-      animation: fadeInUp 0.9s ease 0.55s forwards;
-    }
-
-    .open-btn {
-      background: transparent;
-      color: #f8f2e4;
-      border: 1px solid rgba(217, 177, 74, 0.72);
-      padding: 15px 38px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.35s ease;
-      opacity: 0;
-      animation: fadeInUp 0.9s ease 0.9s forwards;
-    }
-
-    .open-btn:hover, .open-btn:active {
-      background: var(--gold);
-      color: #14110e;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(217, 177, 74, 0.28);
-    }
-
-    /* Reproductor flotante elegante */
-    .music-bar {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 253, 248, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      padding: 7px 14px 7px 8px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(20, 16, 10, 0.1);
-      max-width: calc(100vw - 28px);
-    }
-
-    .music-toggle-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-main);
-      padding: 0;
-    }
-
-    .vinyl {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #1a1612, #3d3325, #1a1612, #3d3325, #1a1612);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .vinyl::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #faf7f0;
-    }
-
-    .vinyl.playing { animation: spin 4s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .music-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.15;
-    }
-
-    .music-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    .music-status {
-      font-size: 0.62rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .music-progress {
-      width: 72px;
-      height: 3px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-
-    #audio-warning {
-      display: none;
-      position: fixed;
-      top: 64px;
-      right: 14px;
-      z-index: 90;
-      max-width: 290px;
-      background: #2a241d;
-      color: #faf7f0;
-      font-size: 0.72rem;
-      line-height: 1.45;
-      padding: 10px 14px;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(217, 177, 74, 0.35);
-    }
-
-    /* Contenido principal */
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 86px 18px 80px;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-    }
-
-    main.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Tarjetas */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 28px;
-      right: 28px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(217, 177, 74, 0.7), transparent);
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.75rem, 5vw, 2.25rem);
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--text-main);
-      margin-bottom: 18px;
-    }
-
-    .section-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    /* Carta (INTACTA) */
-    .letter-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem;
-      line-height: 1.85;
-      color: #362e23;
-    }
-
-    .letter-text p {
-      margin-bottom: 18px;
-      opacity: 0;
-      transform: translateY(14px);
-    }
-
-    main.visible .letter-text p {
-      animation: fadeInUp 0.8s ease forwards;
-    }
-
-    main.visible .letter-text p:nth-child(1) { animation-delay: 0.35s; }
-    main.visible .letter-text p:nth-child(2) { animation-delay: 0.65s; }
-    main.visible .letter-text p:nth-child(3) { animation-delay: 0.95s; }
-    main.visible .letter-text p:nth-child(4) { animation-delay: 1.25s; }
-    main.visible .letter-text p:nth-child(5) { animation-delay: 1.55s; }
-
-    .signature {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.38rem;
-      color: var(--accent-dark);
-      text-align: right;
-      margin-top: 22px;
-      opacity: 0;
-    }
-
-    main.visible .signature {
-      animation: fadeInUp 0.8s ease 1.85s forwards;
-    }
-
-    /* Galería Polaroid (INTACTA + nuevos pies de foto) */
-    .gallery-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 22px;
-    }
-
-    .polaroid {
-      background: #fffdf8;
-      padding: 12px 12px 32px;
-      border-radius: 6px;
-      box-shadow: 0 14px 32px rgba(42, 36, 29, 0.14);
-      border: 1px solid rgba(184, 139, 46, 0.14);
-      cursor: pointer;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-    }
-
-    .polaroid:nth-child(odd) { transform: rotate(-1.6deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
-
-    .polaroid:hover {
-      transform: rotate(0deg) translateY(-6px) scale(1.02);
-      box-shadow: 0 22px 42px rgba(42, 36, 29, 0.22);
-    }
-
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 3px;
-      display: block;
-      background: #efe6d2;
-    }
-
-    .polaroid-caption {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      text-align: center;
-      color: var(--text-muted);
-      margin-top: 12px;
-    }
-
-    /* Botones reutilizables elegantes */
-    .btn-gold {
-      background: var(--text-main);
-      color: #f8f2e4;
-      border: 1px solid var(--gold);
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-gold:hover, .btn-gold:active {
-      background: var(--gold);
-      color: #14110e;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(217, 177, 74, 0.25);
-    }
-
-    .btn-soft {
-      background: var(--gold-light);
-      color: var(--accent-dark);
-      border: 1px solid rgba(184, 139, 46, 0.3);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn-soft:hover, .btn-soft:active {
-      background: var(--gold);
-      color: #14110e;
-    }
-
-    /* 1. Botón / Caja de notas "Cuando me extrañes" */
-    .note-display {
-      background: #fdfaf2;
-      border: 1px dashed rgba(184, 139, 46, 0.45);
-      border-radius: 18px;
-      padding: 24px 20px;
-      min-height: 98px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.38rem;
-      font-style: italic;
-      color: #362e23;
-      margin-bottom: 18px;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .note-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .note-counter {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* 2. Quiz "Qué tanto te acuerdas de nosotros" */
-    .quiz-box {
-      background: #fdfaf2;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 18px;
-    }
-
-    .quiz-progress-text {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-dark);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .quiz-question {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.28rem;
-      color: var(--text-main);
-      margin-bottom: 16px;
-      line-height: 1.35;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .quiz-opt {
-      width: 100%;
-      text-align: left;
-      background: #fffdf8;
-      border: 1px solid rgba(184, 139, 46, 0.28);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .quiz-opt:hover:not(:disabled) {
-      border-color: var(--gold);
-      background: var(--gold-light);
-    }
-
-    .quiz-opt.correct {
-      background: #e8f5e9;
-      border-color: #4caf50;
-      color: #1b5e20;
-    }
-
-    .quiz-opt.wrong {
-      background: #fdecea;
-      border-color: #e57373;
-      color: #8c2323;
-    }
-
-    .quiz-feedback {
-      margin-top: 14px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      color: var(--accent-dark);
-      min-height: 28px;
-    }
-
-    /* 3. Minijuego "Atrapa los corazones" */
-    .game-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .game-arena {
-      position: relative;
-      width: 100%;
-      height: 290px;
-      background: radial-gradient(circle at center, #fffdf8 0%, #f5eedb 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-
-    .game-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(250, 247, 240, 0.92);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      z-index: 5;
-    }
-
-    .game-overlay p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.28rem;
-      color: var(--text-main);
-      margin-bottom: 16px;
-    }
-
-    .game-heart {
-      position: absolute;
-      font-size: 1.85rem;
-      cursor: pointer;
-      user-select: none;
-      border: none;
-      background: none;
-      padding: 4px;
-      animation: popIn 0.2s ease;
-      transition: transform 0.1s ease;
-    }
-
-    .game-heart:active {
-      transform: scale(1.3);
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    /* 4. Vales canjeables */
-    .coupons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .coupon {
-      background: #fdfaf2;
-      border: 1.5px dashed rgba(184, 139, 46, 0.45);
-      border-radius: 16px;
-      padding: 18px 16px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .coupon:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 10px 24px rgba(140, 102, 24, 0.12);
-    }
-
-    .coupon.used {
-      background: #f2ece0;
-      border-style: solid;
-      border-color: rgba(140, 102, 24, 0.25);
-      opacity: 0.72;
-    }
-
-    .coupon-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .coupon-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin-bottom: 10px;
-    }
-
-    .coupon-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-dark);
-      background: var(--gold-light);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .coupon.used .coupon-badge {
-      background: #2a241d;
-      color: #f8f2e4;
-    }
-
-    /* Confeti dorado */
-    .confetti-piece {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      z-index: 200;
-      pointer-events: none;
-      animation: confettiFall 2.4s ease-out forwards;
-    }
-
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-    }
-
-    /* Visor de fotos en grande */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(16, 13, 9, 0.94);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 20px;
-      backdrop-filter: blur(10px);
-    }
-
-    .lightbox.open {
-      display: flex;
-      animation: fadeInUp 0.3s ease;
-    }
-
-    .lightbox img {
-      max-width: 92%;
-      max-height: 76vh;
-      border-radius: 10px;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(217, 177, 74, 0.3);
-    }
-
-    .lightbox p {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      color: #f8f2e4;
-      font-size: 1.28rem;
-      margin-top: 16px;
-      text-align: center;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 480px) {
-      .card { padding: 28px 20px; border-radius: 22px; }
-      .music-progress { width: 54px; }
-    }
+    :root{--bg-paper:#faf7f0;--card-bg:rgba(255,253,248,.96);--text-main:#2a241d;--text-muted:#6f6556;--accent-dark:#8c6618;--gold:#d9b14a;--border:rgba(184,139,46,.22);--shadow:0 24px 60px rgba(24,18,10,.12)}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:radial-gradient(circle at 12% 10%,rgba(217,177,74,.22),transparent 42%),radial-gradient(circle at 88% 85%,rgba(235,205,128,.2),transparent 45%),var(--bg-paper);color:var(--text-main);min-height:100vh;overflow-x:hidden;line-height:1.7}
+    #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .particle{position:absolute;bottom:-24px;border-radius:50%;background:radial-gradient(circle,rgba(217,177,74,.55),rgba(184,139,46,.08));animation:floatUp linear infinite}
+    @keyframes floatUp{0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}15%{opacity:.7}85%{opacity:.4}100%{transform:translateY(-112vh) translateX(28px) scale(1.2);opacity:0}}
+    #intro-screen{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at center,#261f16 0%,#110e0a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#f8f2e4;transition:opacity .9s ease,transform .9s ease,visibility .9s ease}
+    #intro-screen.hidden{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+    .intro-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,4.4rem);font-weight:500;font-style:italic;line-height:1.1;margin-bottom:10px;opacity:0;animation:fadeInUp .9s ease .2s forwards}
+    .intro-sub{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:rgba(248,242,228,.85);margin-bottom:42px;opacity:0;animation:fadeInUp .9s ease .55s forwards}
+    .open-btn{background:transparent;color:#f8f2e4;border:1px solid rgba(217,177,74,.72);padding:15px 38px;border-radius:999px;font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .35s ease;opacity:0;animation:fadeInUp .9s ease .9s forwards}
+    .open-btn:hover,.open-btn:active{background:var(--gold);color:#14110e;transform:translateY(-2px);box-shadow:0 12px 32px rgba(217,177,74,.28)}
+    .music-bar{position:fixed;top:14px;right:14px;z-index:90;display:flex;align-items:center;gap:10px;background:rgba(255,253,248,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);padding:7px 14px 7px 8px;border-radius:999px;box-shadow:0 10px 28px rgba(20,16,10,.1);max-width:calc(100vw - 28px)}
+    .music-toggle-btn{display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;color:var(--text-main);padding:0}
+    .vinyl{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:conic-gradient(from 0deg,#1a1612,#3d3325,#1a1612,#3d3325,#1a1612);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center}
+    .vinyl::after{content:"";width:6px;height:6px;border-radius:50%;background:#faf7f0}
+    .vinyl.playing{animation:spin 4s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .music-meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+    .music-label{font-size:.72rem;font-weight:500;color:var(--text-main);white-space:nowrap}
+    .music-status{font-size:.62rem;color:var(--text-muted);white-space:nowrap}
+    .music-progress{width:72px;height:3px;accent-color:var(--gold);cursor:pointer}
+    #audio-warning{display:none;position:fixed;top:64px;right:14px;z-index:90;max-width:290px;background:#2a241d;color:#faf7f0;font-size:.72rem;line-height:1.45;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);border:1px solid rgba(217,177,74,.35)}
+    main{position:relative;z-index:2;max-width:740px;margin:0 auto;padding:86px 18px 64px;opacity:0;transform:translateY(30px);transition:opacity 1s ease .25s,transform 1s cubic-bezier(.22,1,.36,1) .25s}
+    main.visible{opacity:1;transform:translateY(0)}
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:26px;padding:36px 28px;box-shadow:var(--shadow);margin-bottom:28px;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,177,74,.7),transparent)}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,5vw,2.25rem);font-weight:500;line-height:1.25;color:var(--text-main);margin-bottom:18px}
+    .letter-text{font-family:'Cormorant Garamond',serif;font-size:1.32rem;line-height:1.85;color:#362e23}
+    .letter-text p{margin-bottom:18px;opacity:0;transform:translateY(14px)}
+    main.visible .letter-text p{animation:fadeInUp .8s ease forwards}
+    main.visible .letter-text p:nth-child(1){animation-delay:.35s}
+    main.visible .letter-text p:nth-child(2){animation-delay:.65s}
+    main.visible .letter-text p:nth-child(3){animation-delay:.95s}
+    main.visible .letter-text p:nth-child(4){animation-delay:1.25s}
+    main.visible .letter-text p:nth-child(5){animation-delay:1.55s}
+    .signature{font-family:'Playfair Display',serif;font-style:italic;font-size:1.38rem;color:var(--accent-dark);text-align:right;margin-top:22px;opacity:0}
+    main.visible .signature{animation:fadeInUp .8s ease 1.85s forwards}
+    .gallery-sub{font-size:.86rem;color:var(--text-muted);margin-bottom:20px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+    .polaroid{background:#fffdf8;padding:12px 12px 32px;border-radius:6px;box-shadow:0 14px 32px rgba(42,36,29,.14);border:1px solid rgba(184,139,46,.14);cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+    .polaroid:nth-child(odd){transform:rotate(-1.6deg)}
+    .polaroid:nth-child(even){transform:rotate(1.6deg)}
+    .polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 22px 42px rgba(42,36,29,.22)}
+    .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block;background:#efe6d2}
+    .polaroid-caption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;text-align:center;color:var(--text-muted);margin-top:12px}
+    .lightbox{position:fixed;inset:0;z-index:150;background:rgba(16,13,9,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;backdrop-filter:blur(10px)}
+    .lightbox.open{display:flex;animation:fadeInUp .3s ease}
+    .lightbox img{max-width:92%;max-height:76vh;border-radius:10px;box-shadow:0 28px 65px rgba(0,0,0,.55);border:1px solid rgba(217,177,74,.3)}
+    .lightbox p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#f8f2e4;font-size:1.28rem;margin-top:16px;text-align:center}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width:480px){.card{padding:28px 20px;border-radius:22px}.music-progress{width:54px}}
+
+    /* Juegos y sorpresas */
+    .game{text-align:center}
+    .btn{font:500 .95rem 'Inter',sans-serif;background:#fffdf8;color:var(--text-main);border:1px solid var(--gold);border-radius:999px;padding:12px 20px;cursor:pointer}
+    .btn:active{background:var(--gold)}
+    .stack{display:grid;gap:10px;margin-top:14px}
+    .msg{font:italic 1.3rem 'Cormorant Garamond',serif;color:var(--accent-dark);min-height:2em;margin-top:14px}
+    .memo{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:380px;margin:0 auto}
+    .tile{aspect-ratio:3/4;border:1px solid var(--gold);border-radius:12px;background:#2a241d;cursor:pointer;overflow:hidden;font-size:2.4rem;position:relative}
+    .tile>*{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center}
+    .tile::after{content:"💛";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    .tile.on{background:#fff6dc}.tile.on>*{visibility:visible}.tile.on::after{display:none}
+    .road{position:relative;height:70px;border-bottom:2px dashed var(--gold);margin:8px 6px 20px;font-size:2rem}
+    .road span{position:absolute;bottom:6px}
+    #me{left:0;transition:left .15s}
+    .wheel-wrap{position:relative;width:230px;height:230px;margin:26px auto 18px}
+    .wheel-wrap::before{content:"▼";position:absolute;top:-24px;left:0;right:0;color:var(--accent-dark);z-index:2}
+    #wheel{width:100%;height:100%;border-radius:50%;border:4px solid var(--gold);background:conic-gradient(#fff3cf 0 60deg,#e9cc7c 0 120deg,#fff3cf 0 180deg,#e9cc7c 0 240deg,#fff3cf 0 300deg,#e9cc7c 0);position:relative;transition:transform 3.6s cubic-bezier(.15,.85,.2,1)}
+    #wheel span{position:absolute;left:calc(50% - 20px);top:calc(50% - 20px);width:40px;height:40px;font-size:1.8rem;line-height:40px}
+    .drop{position:fixed;top:-40px;z-index:200;pointer-events:none;animation:drop linear forwards}
+    @keyframes drop{to{transform:translateY(115vh) rotate(360deg)}}
+    #no{transition:transform .2s}
+    @media (prefers-reduced-motion:reduce){.particle,.drop{display:none}}
   </style>
 </head>
 <body>
-
-  <div id="read-progress"></div>
   <div id="particles"></div>
 
-  <!-- Audio de fondo con el nombre exacto de tu archivo en GitHub -->
   <audio id="bg-music" loop preload="metadata" playsinline>
     <source src="./Te%20amo%20y%20mas.mp3" type="audio/mpeg" />
     <source src="Te amo y mas.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Reproductor flotante -->
   <div class="music-bar">
     <button class="music-toggle-btn" id="music-toggle" type="button" aria-label="Reproducir o pausar música">
       <div class="vinyl" id="vinyl-icon"></div>
@@ -733,20 +104,16 @@
     <input class="music-progress" id="music-progress" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción" />
   </div>
 
-  <!-- Aviso automático solo si no carga el MP3 -->
   <div id="audio-warning"></div>
 
-  <!-- Portada (INTACTA, sin texto extra) -->
   <section id="intro-screen">
     <h1 class="intro-title">Para Chofi</h1>
     <p class="intro-sub">de tu chiquito 💛</p>
     <button class="open-btn" id="open-btn" type="button">Abrir carta</button>
   </section>
 
-  <!-- Contenido -->
   <main id="main-content">
 
-    <!-- TARJETA / CARTA (INTACTA) -->
     <article class="card">
       <h2 class="section-title">Chofi</h2>
       <div class="letter-text">
@@ -772,177 +139,110 @@
       </div>
     </article>
 
-    <!-- GALERÍA DE FOTOS (INTACTA, solo cambiados los pies de foto abajo) -->
     <section class="card">
       <h2 class="section-title">Nuestros recuerdos 💛</h2>
       <p class="gallery-sub">Toca cualquier foto para verla más grande.</p>
-
       <div class="gallery-grid">
-        <div class="polaroid" onclick="openLightbox('IMG_7777.jpeg', 'Te amo con N')">
+        <div class="polaroid" onclick="openLightbox('IMG_7777.jpeg', 'Te amo con N 💛')">
           <img src="IMG_7777.jpeg" alt="Nosotros 1" />
-          <div class="polaroid-caption">Te amo con N</div>
+          <div class="polaroid-caption">Te amo con N 💛</div>
         </div>
-
-        <div class="polaroid" onclick="openLightbox('IMG_7150.jpeg', 'Mi consentía')">
+        <div class="polaroid" onclick="openLightbox('IMG_7150.jpeg', 'Mi consentía 💛')">
           <img src="IMG_7150.jpeg" alt="Nosotros 2" />
-          <div class="polaroid-caption">Mi consentía</div>
+          <div class="polaroid-caption">Mi consentía 💛</div>
         </div>
-
-        <div class="polaroid" onclick="openLightbox('6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', 'nosotros siempre')">
+        <div class="polaroid" onclick="openLightbox('6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', 'Nosotros siempre 💛')">
           <img src="6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg" alt="Nosotros 3" />
-          <div class="polaroid-caption">nosotros siempre</div>
+          <div class="polaroid-caption">Nosotros siempre 💛</div>
         </div>
       </div>
     </section>
 
-    <!-- 1. NOTITAS PARA CUANDO ME EXTRAÑES -->
-    <section class="card">
-      <h2 class="section-title">Por si me extrañas un ratico</h2>
-      <p class="section-sub">Toca el botón cada vez que quieras leer algo que te dejé aquí.</p>
-      <div class="note-display" id="note-display">
-        Toca abajo para abrir una nota 💛
-      </div>
-      <div class="note-actions">
-        <button class="btn-gold" id="next-note-btn" type="button">Sácame una nota</button>
-        <span class="note-counter" id="note-counter">0 de 10 leídas</span>
-      </div>
+    <section class="card game">
+      <h2 class="section-title">A ver si te acuerdas 👀</h2>
+      <p class="gallery-sub">Si fallas me voy a hacer el ofendido.</p>
+      <b id="q"></b>
+      <div class="stack" id="opts"></div>
+      <p class="msg" id="qmsg"></p>
     </section>
 
-    <!-- 2. QUIZ SOBRE NOSOTROS -->
-    <section class="card">
-      <h2 class="section-title">¿Qué tanto te acuerdas?</h2>
-      <p class="section-sub">A ver si te acuerdas bien de todo lo nuestro.</p>
-      <div class="quiz-box" id="quiz-box">
-        <div class="quiz-progress-text" id="quiz-step">Pregunta 1 de 4</div>
-        <div class="quiz-question" id="quiz-question"></div>
-        <div class="quiz-options" id="quiz-options"></div>
-        <div class="quiz-feedback" id="quiz-feedback"></div>
-        <div style="margin-top: 16px;">
-          <button class="btn-gold" id="quiz-next-btn" type="button" style="display:none;">Siguiente</button>
-          <button class="btn-soft" id="quiz-restart-btn" type="button" style="display:none;">Volver a jugar</button>
-        </div>
-      </div>
+    <section class="card game">
+      <h2 class="section-title">Busca las parejas</h2>
+      <p class="gallery-sub">Metí nuestras fotos y cositas de nosotros.</p>
+      <div class="memo" id="memo"></div>
+      <p class="msg" id="mmsg"></p>
     </section>
 
-    <!-- 3. MINIJUEGO: ATRAPA LOS CORAZONES -->
-    <section class="card">
-      <h2 class="section-title">Atrápame los corazones</h2>
-      <p class="section-sub">Tienes 15 segundos para agarrar todos los que puedas. Si llegas a 12 te ganas un premio.</p>
-      <div class="game-hud">
-        <span>Corazones: <strong id="game-score">0</strong></span>
-        <span>Tiempo: <strong id="game-timer">15</strong>s</span>
-      </div>
-      <div class="game-arena" id="game-arena">
-        <div class="game-overlay" id="game-overlay">
-          <p id="game-msg">¿Lista mi chofi?</p>
-          <button class="btn-gold" id="game-start-btn" type="button">Empezar</button>
-        </div>
-      </div>
+    <section class="card game">
+      <h2 class="section-title">Tráeme de vuelta</h2>
+      <p class="gallery-sub">Dale rapidito al botón, si paras me devuelvo para Canadá.</p>
+      <div class="road"><span id="me">🧍🏻‍♂️</span><span style="right:0">👩🏻💛</span></div>
+      <button class="btn" id="pull" type="button">Ven para acá</button>
+      <p class="msg" id="dmsg"></p>
     </section>
 
-    <!-- 4. VALES CANJEABLES -->
-    <section class="card">
-      <h2 class="section-title">Vales pa cuando nos veamos</h2>
-      <p class="section-sub">Toca cualquiera para canjearlo. Me mandas capture cuando lo quieras usar.</p>
-      <div class="coupons-grid" id="coupons-grid">
-        <div class="coupon" data-id="abrazo">
-          <div class="coupon-title">Abrazo sin soltar</div>
-          <div class="coupon-desc">Válido por un abrazo larguísimo de esos que arreglan todo.</div>
-          <span class="coupon-badge">Disponible</span>
-        </div>
-        <div class="coupon" data-id="pelicula">
-          <div class="coupon-title">Noche de película</div>
-          <div class="coupon-desc">Tú eliges la peli sin que yo me queje ni una vez.</div>
-          <span class="coupon-badge">Disponible</span>
-        </div>
-        <div class="coupon" data-id="comida">
-          <div class="coupon-title">Cita a donde tú digas</div>
-          <div class="coupon-desc">Yo invito y tú decides el plan y el lugar.</div>
-          <span class="coupon-badge">Disponible</span>
-        </div>
-        <div class="coupon" data-id="masaje">
-          <div class="coupon-title">Consentida nivel máximo</div>
-          <div class="coupon-desc">Mimos, besos y hacerte caso en todo el día.</div>
-          <span class="coupon-badge">Disponible</span>
-        </div>
-      </div>
+    <section class="card game">
+      <h2 class="section-title">La ruleta de mi consentía</h2>
+      <p class="gallery-sub">Lo q te salga te lo debo. Tómale captura.</p>
+      <div class="wheel-wrap"><div id="wheel"></div></div>
+      <button class="btn" id="spin" type="button">Girar</button>
+      <p class="msg" id="rmsg"></p>
     </section>
 
+    <section class="card game">
+      <h2 class="section-title">Ábrelo cuando…</h2>
+      <div class="stack">
+        <button class="btn" type="button" data-m="Mándame un mensaje, aunque sea un sticker. Seguro yo también te estoy extrañando.">me extrañes</button>
+        <button class="btn" type="button" data-m="Acuérdate de todas las veces q lo volviste a intentar. Yo sí me acuerdo y me llena de orgullo.">algo no te salga</button>
+        <button class="btn" type="button" data-m="Piensa en nuestras llamadas de la noche, como si estuviera ahí hablándote hasta q te duermas.">no puedas dormir</button>
+      </div>
+      <p class="msg" id="omsg"></p>
+    </section>
+
+    <section class="card game">
+      <h2 class="section-title">Una cosita más</h2>
+      <p class="msg" id="lock">Gana los 3 juegos y se abre 🔒 (0/3)</p>
+      <div id="final" hidden>
+        <p class="msg">Sabía q lo ibas a lograr, tú siempre lo intentas hasta q te sale. ¿Seguimos juntos en el 2027?</p>
+        <div class="stack">
+          <button class="btn" id="yes" type="button">Obvio q sí</button>
+          <button class="btn" id="no" type="button">No</button>
+        </div>
+        <p class="msg" id="fmsg"></p>
+      </div>
+      <p class="gallery-sub" id="count" style="margin:18px 0 0"></p>
+    </section>
   </main>
 
-  <!-- Visor de fotos -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightbox-img" src="" alt="Foto ampliada" />
     <p id="lightbox-caption"></p>
   </div>
 
   <script>
-    // Partículas doradas sutiles
-    const particlesContainer = document.getElementById('particles');
+    const $ = id => document.getElementById(id);
+
     for (let i = 0; i < 18; i++) {
       const p = document.createElement('span');
       p.className = 'particle';
       const size = Math.random() * 8 + 3;
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
+      p.style.width = p.style.height = `${size}px`;
       p.style.left = `${Math.random() * 100}%`;
       p.style.animationDuration = `${Math.random() * 14 + 12}s`;
       p.style.animationDelay = `${Math.random() * 10}s`;
-      particlesContainer.appendChild(p);
+      $('particles').appendChild(p);
     }
 
-    // Barra de progreso de lectura
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('read-progress').style.width = `${pct}%`;
-    });
-
-    // Confeti dorado
-    function launchConfetti() {
-      const colors = ['#d9b14a', '#f2d98d', '#8c6618', '#fff3c4'];
-      for (let i = 0; i < 42; i++) {
-        const c = document.createElement('div');
-        c.className = 'confetti-piece';
-        c.style.left = `${Math.random() * 100}vw`;
-        c.style.top = `-12px`;
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
-        c.style.transform = `rotate(${Math.random() * 360}deg)`;
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 3400);
-      }
-    }
-
-    // Reproductor de audio robusto
-    const audio = document.getElementById('bg-music');
-    const vinyl = document.getElementById('vinyl-icon');
-    const musicText = document.getElementById('music-text');
-    const musicTime = document.getElementById('music-time');
-    const progress = document.getElementById('music-progress');
-    const warning = document.getElementById('audio-warning');
-
+    // Música
+    const audio = $('bg-music'), vinyl = $('vinyl-icon'), musicText = $('music-text'), progress = $('music-progress'), warning = $('audio-warning');
     audio.volume = 1.0;
-
     function formatTime(sec) {
       if (!isFinite(sec)) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+      return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
     }
-
-    function showWarning(msg) {
-      warning.textContent = msg;
-      warning.style.display = 'block';
-    }
-
-    function hideWarning() {
-      warning.style.display = 'none';
-    }
-
+    function showWarning(msg) { warning.textContent = msg; warning.style.display = 'block'; }
     async function playAudio() {
-      hideWarning();
+      warning.style.display = 'none';
       try {
         if (audio.readyState === 0) audio.load();
         await audio.play();
@@ -954,269 +254,175 @@
         showWarning('No pudo sonar el audio. Revisa que el iPhone no esté en silencio o toca el botón de música.');
       }
     }
-
-    function pauseAudio() {
-      audio.pause();
-      vinyl.classList.remove('playing');
-      musicText.textContent = 'Pausado';
-    }
-
-    document.getElementById('music-toggle').addEventListener('click', () => {
-      if (audio.paused) playAudio();
-      else pauseAudio();
-    });
-
-    document.getElementById('open-btn').addEventListener('click', () => {
+    function pauseAudio() { audio.pause(); vinyl.classList.remove('playing'); musicText.textContent = 'Pausado'; }
+    $('music-toggle').addEventListener('click', () => audio.paused ? playAudio() : pauseAudio());
+    $('open-btn').addEventListener('click', () => {
       playAudio();
-      document.getElementById('intro-screen').classList.add('hidden');
-      document.getElementById('main-content').classList.add('visible');
+      $('intro-screen').classList.add('hidden');
+      $('main-content').classList.add('visible');
     });
-
     audio.addEventListener('timeupdate', () => {
       if (audio.duration) {
         progress.value = (audio.currentTime / audio.duration) * 100;
-        musicTime.textContent = `${formatTime(audio.currentTime)}`;
+        $('music-time').textContent = formatTime(audio.currentTime);
       }
     });
-
     progress.addEventListener('input', () => {
       if (audio.duration) audio.currentTime = (progress.value / 100) * audio.duration;
     });
-
     audio.addEventListener('error', () => {
       vinyl.classList.remove('playing');
       musicText.textContent = 'Sin audio';
       showWarning('No se pudo cargar "Te amo y mas.mp3" en GitHub Pages. Espera 1 minuto después de guardar y recarga la página.');
     });
 
-    // Lightbox de fotos
+    // Fotos
     function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
-      document.getElementById('lightbox').classList.add('open');
+      $('lightbox-img').src = src;
+      $('lightbox-caption').textContent = caption;
+      $('lightbox').classList.add('open');
+    }
+    function closeLightbox() { $('lightbox').classList.remove('open'); }
+
+    // Extras
+    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    function rain(n) {
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('span');
+        s.className = 'drop';
+        s.textContent = ['💛', '✨', '💛', '🌼'][i % 4];
+        s.style.left = Math.random() * 96 + 'vw';
+        s.style.fontSize = 14 + Math.random() * 20 + 'px';
+        s.style.animationDuration = 2 + Math.random() * 2.5 + 's';
+        s.style.animationDelay = Math.random() + 's';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 6000);
+      }
+    }
+    const won = new Set();
+    function win(game) {
+      won.add(game);
+      rain(30);
+      $('lock').textContent = `Gana los 3 juegos y se abre 🔒 (${won.size}/3)`;
+      if (won.size === 3) { $('lock').hidden = true; $('final').hidden = false; }
     }
 
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    // 1. Notitas para cuando me extrañes
-    const notes = [
-      'Acuérdate q eres lo mejor q me ha pasado este año. 💛',
-      'Si el día estuvo pesado, respira hondo. Yo siempre estoy de tu lado.',
-      'Te amo con N, así de grande y sin miedo.',
-      'Gracias por llamarme tu chiquito, no sabes lo feliz q me hace.',
-      'Estoy contando los días pa volverte a abrazar duro.',
-      'Me encanta cómo me miras y cómo me haces reír aunque esté cansado.',
-      'Nunca dudes de lo q vales ni de todo lo q logras cuando te lo propones.',
-      'Contigo todo se siente en paz, de verdad.',
-      'Mándame un audio si me extrañas, q siempre me alegras el día.',
-      'Te elijo hoy y todos los días q vienen, mi consentía.'
+    // Preguntas: [pregunta, opciones, posición de la correcta empezando en 0]
+    const quiz = [
+      ['¿Dónde fue nuestro primer beso?', ['En Cerro Verde', 'En el cine', 'En tu casa'], 1],
+      ['¿Cuánto nos quedamos viéndonos antes?', ['Como 5 minutos', '10 segundos', 'Ni nos vimos'], 0],
+      ['¿Quién nos regañó en Cerro Verde?', ['Un señor random', 'Tu mamá', 'El guardia'], 2],
+      ['¿Cómo me dices tú?', ['Mi gordo', 'Mi chiquito', 'Mi viejo'], 1]
     ];
-    let noteIndex = 0;
-    const noteDisplay = document.getElementById('note-display');
-    const noteCounter = document.getElementById('note-counter');
-    const nextNoteBtn = document.getElementById('next-note-btn');
+    let n = 0;
+    function ask() {
+      const [q, options, ok] = quiz[n];
+      $('q').textContent = q;
+      $('opts').innerHTML = '';
+      options.forEach((text, i) => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = text;
+        b.onclick = () => {
+          if (i !== ok) { $('qmsg').textContent = 'Nooo chofi, piénsalo otra vez 🥲'; return; }
+          $('qmsg').textContent = 'Esooo, sí te acuerdas 💛';
+          if (++n < quiz.length) ask();
+          else {
+            $('q').textContent = 'Todas bien. Ya no me puedo ofender.';
+            $('opts').innerHTML = '';
+            win('quiz');
+          }
+        };
+        $('opts').appendChild(b);
+      });
+    }
+    ask();
 
-    nextNoteBtn.addEventListener('click', () => {
-      noteDisplay.style.opacity = '0';
-      noteDisplay.style.transform = 'translateY(6px)';
+    // Parejas
+    const faces = ['IMG_7777.jpeg', 'IMG_7150.jpeg', '6bb3f3fe-8b40-4034-8d22-cecf12de998e.jpeg', '🎬', '🚗', '📱'];
+    let first = null, busy = false, pairs = 0;
+    shuffle([...faces, ...faces]).forEach(face => {
+      const t = document.createElement('button');
+      t.className = 'tile';
+      t.setAttribute('aria-label', 'Carta');
+      t.innerHTML = face.includes('.') ? `<img src="${face}" alt="">` : `<span>${face}</span>`;
+      t.onclick = () => {
+        if (busy || t.classList.contains('on')) return;
+        t.classList.add('on');
+        if (!first) { first = { t, face }; return; }
+        if (first.face === face) {
+          first = null;
+          if (++pairs === faces.length) { $('mmsg').textContent = 'Las encontraste todas, mi consentía.'; win('memo'); }
+        } else {
+          busy = true;
+          setTimeout(() => { t.classList.remove('on'); first.t.classList.remove('on'); first = null; busy = false; }, 800);
+        }
+      };
+      $('memo').appendChild(t);
+    });
+
+    // Distancia
+    let d = 0;
+    const move = () => $('me').style.left = d * 0.65 + '%';
+    $('pull').onclick = () => {
+      if (d >= 100) return;
+      d = Math.min(100, d + 7);
+      move();
+      if (d >= 100) { $('dmsg').textContent = 'Cuando te vuelva a ver no te voy a soltar.'; win('dist'); }
+    };
+    setInterval(() => { if (d > 0 && d < 100) { d = Math.max(0, d - 2); move(); } }, 200);
+
+    // Ruleta: cambia aquí los premios
+    const prizes = [
+      ['🎬', 'Ida al cine cuando vuelva, tú escoges la peli'],
+      ['📞', 'Llamada hasta q te quedes dormida'],
+      ['🏆', 'Ganas la próxima discusión'],
+      ['📱', 'Maratón de TikToks juntos en llamada'],
+      ['💋', 'Todos los besitos q te debo'],
+      ['🍔', 'Yo invito tu comida favorita']
+    ];
+    prizes.forEach(([icon], i) => {
+      const s = document.createElement('span');
+      s.textContent = icon;
+      s.style.transform = `rotate(${i * 60 + 30}deg) translateY(-72px)`;
+      $('wheel').appendChild(s);
+    });
+    let angle = 0;
+    $('spin').onclick = () => {
+      $('spin').disabled = true;
+      $('rmsg').textContent = '';
+      angle += 1440 + Math.random() * 360;
+      $('wheel').style.transform = `rotate(${angle}deg)`;
       setTimeout(() => {
-        noteDisplay.textContent = notes[noteIndex];
-        noteDisplay.style.opacity = '1';
-        noteDisplay.style.transform = 'translateY(0)';
-        noteIndex = (noteIndex + 1) % notes.length;
-        const shown = noteIndex === 0 ? notes.length : noteIndex;
-        noteCounter.textContent = `${shown} de ${notes.length} leídas`;
-        if (shown === notes.length) nextNoteBtn.textContent = 'Leer otra vez';
-        else nextNoteBtn.textContent = 'Otra nota';
-      }, 220);
-    });
+        const i = Math.floor(((360 - angle % 360) % 360) / 60);
+        $('rmsg').textContent = `Vale por: ${prizes[i][1]} ${prizes[i][0]}`;
+        $('spin').disabled = false;
+      }, 3700);
+    };
 
-    // 2. Quiz sobre nosotros
-    const quizData = [
-      {
-        q: '¿Dónde fue nuestro primer beso?',
-        options: ['En el cine', 'En Cerro Verde', 'En mi casa', 'En la plaza'],
-        answer: 0,
-        ok: '¡Exacto! Mirándonos como por cinco minutos antes de q pasara. 💛',
-        no: 'Casi, pero fue en el cine mirando a los ojos.'
-      },
-      {
-        q: '¿Quién nos regañó en Cerro Verde por andar besándonos?',
-        options: ['Una señora', 'El guardia', 'Un amigo', 'Nadie'],
-        answer: 1,
-        ok: 'Jajaja sí, el guardia ese q no nos dejaba quietos.',
-        no: 'Fue el guardia, q momento tan nuestro.'
-      },
-      {
-        q: '¿Qué es lo q más me salvó los días estando en Canadá?',
-        options: ['El frío', 'Nuestras llamadas y mensajes', 'Dormir tarde', 'Salir a caminar'],
-        answer: 1,
-        ok: 'Siempre tú, sin fallar ni un día. Gracias por eso.',
-        no: 'Fueron nuestras llamadas, mensajes y TikToks contigo.'
-      },
-      {
-        q: '¿Cómo me llamas tú?',
-        options: ['Mi vida', 'Tu chiquito', 'Mi niño', 'Mi amor'],
-        answer: 1,
-        ok: 'Tu chiquito siempre. 💛',
-        no: 'Tú me llamas tu chiquito.'
-      }
-    ];
+    document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => $('omsg').textContent = b.dataset.m);
 
-    let qIdx = 0;
-    let qScore = 0;
-    const quizStep = document.getElementById('quiz-step');
-    const quizQuestion = document.getElementById('quiz-question');
-    const quizOptions = document.getElementById('quiz-options');
-    const quizFeedback = document.getElementById('quiz-feedback');
-    const quizNextBtn = document.getElementById('quiz-next-btn');
-    const quizRestartBtn = document.getElementById('quiz-restart-btn');
+    // Final: el "No" se escapa
+    const escape = e => {
+      e.preventDefault();
+      $('no').style.transform = `translate(${Math.random() * 160 - 80}px, ${Math.random() * 90 - 20}px)`;
+    };
+    ['pointerenter', 'pointerdown', 'click'].forEach(ev => $('no').addEventListener(ev, escape));
+    $('yes').onclick = () => {
+      $('no').hidden = true;
+      $('fmsg').textContent = 'Te amo, chofi. En cada paso y en cada intento 💛';
+      rain(90);
+    };
 
-    function renderQuiz() {
-      const item = quizData[qIdx];
-      quizStep.textContent = `Pregunta ${qIdx + 1} de ${quizData.length}`;
-      quizQuestion.textContent = item.q;
-      quizOptions.innerHTML = '';
-      quizFeedback.textContent = '';
-      quizNextBtn.style.display = 'none';
-      quizRestartBtn.style.display = 'none';
-
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
-        btn.type = 'button';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => {
-          const all = quizOptions.querySelectorAll('.quiz-opt');
-          all.forEach(b => b.disabled = true);
-          if (i === item.answer) {
-            btn.classList.add('correct');
-            quizFeedback.textContent = item.ok;
-            qScore++;
-          } else {
-            btn.classList.add('wrong');
-            all[item.answer].classList.add('correct');
-            quizFeedback.textContent = item.no;
-          }
-          if (qIdx < quizData.length - 1) {
-            quizNextBtn.style.display = 'inline-flex';
-          } else {
-            setTimeout(() => {
-              quizStep.textContent = 'Listo';
-              quizQuestion.textContent = `Sacaste ${qScore} de ${quizData.length}`;
-              quizOptions.innerHTML = '';
-              quizFeedback.textContent = qScore === quizData.length
-                ? 'Te sabes todo de memoria, me encantas demasiado. 💛'
-                : 'Igual te amo un montón, mi consentía.';
-              quizNextBtn.style.display = 'none';
-              quizRestartBtn.style.display = 'inline-flex';
-              if (qScore === quizData.length) launchConfetti();
-            }, 900);
-          }
-        });
-        quizOptions.appendChild(btn);
-      });
+    // Cuenta para el año nuevo
+    function tick() {
+      const s = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
+      $('count').textContent = s > 0
+        ? `Para el año nuevo faltan ${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`
+        : 'Ya es 2027. Feliz año nuevo, mi chofi 💛';
     }
-
-    quizNextBtn.addEventListener('click', () => {
-      qIdx++;
-      renderQuiz();
-    });
-
-    quizRestartBtn.addEventListener('click', () => {
-      qIdx = 0;
-      qScore = 0;
-      renderQuiz();
-    });
-
-    renderQuiz();
-
-    // 3. Minijuego: Atrapa los corazones
-    const arena = document.getElementById('game-arena');
-    const overlay = document.getElementById('game-overlay');
-    const gameMsg = document.getElementById('game-msg');
-    const startBtn = document.getElementById('game-start-btn');
-    const scoreEl = document.getElementById('game-score');
-    const timerEl = document.getElementById('game-timer');
-
-    let gScore = 0;
-    let gTime = 15;
-    let gInterval = null;
-    let spawnInterval = null;
-
-    function spawnHeart() {
-      const heart = document.createElement('button');
-      heart.type = 'button';
-      heart.className = 'game-heart';
-      heart.textContent = Math.random() > 0.25 ? '💛' : '🤍';
-      const maxX = Math.max(20, arena.clientWidth - 52);
-      const maxY = Math.max(20, arena.clientHeight - 52);
-      heart.style.left = `${Math.random() * maxX}px`;
-      heart.style.top = `${Math.random() * maxY}px`;
-
-      const removeTimer = setTimeout(() => heart.remove(), 1150);
-
-      heart.addEventListener('click', () => {
-        clearTimeout(removeTimer);
-        heart.remove();
-        gScore++;
-        scoreEl.textContent = gScore;
-      });
-
-      arena.appendChild(heart);
-    }
-
-    function endGame() {
-      clearInterval(gInterval);
-      clearInterval(spawnInterval);
-      arena.querySelectorAll('.game-heart').forEach(h => h.remove());
-      overlay.style.display = 'flex';
-      if (gScore >= 12) {
-        gameMsg.textContent = `¡Agarraste ${gScore}! Te ganaste mil besos cuando te vea. 💛`;
-        launchConfetti();
-      } else {
-        gameMsg.textContent = `Agarraste ${gScore}. ¡Dale otra vez q tú puedes!`;
-      }
-      startBtn.textContent = 'Jugar otra vez';
-    }
-
-    startBtn.addEventListener('click', () => {
-      gScore = 0;
-      gTime = 15;
-      scoreEl.textContent = gScore;
-      timerEl.textContent = gTime;
-      overlay.style.display = 'none';
-
-      spawnHeart();
-      spawnInterval = setInterval(spawnHeart, 650);
-      gInterval = setInterval(() => {
-        gTime--;
-        timerEl.textContent = gTime;
-        if (gTime <= 0) endGame();
-      }, 1000);
-    });
-
-    // 4. Vales canjeables (se guardan en el teléfono)
-    const savedCoupons = JSON.parse(localStorage.getItem('chofi_coupons') || '{}');
-    document.querySelectorAll('.coupon').forEach(card => {
-      const id = card.dataset.id;
-      const badge = card.querySelector('.coupon-badge');
-
-      if (savedCoupons[id]) {
-        card.classList.add('used');
-        badge.textContent = 'Canjeado 💛';
-      }
-
-      card.addEventListener('click', () => {
-        const isUsed = card.classList.toggle('used');
-        badge.textContent = isUsed ? 'Canjeado 💛' : 'Disponible';
-        savedCoupons[id] = isUsed;
-        localStorage.setItem('chofi_coupons', JSON.stringify(savedCoupons));
-        if (isUsed) launchConfetti();
-      });
-    });
+    tick();
+    setInterval(tick, 1000);
   </script>
 </body>
-</html>
+</html
